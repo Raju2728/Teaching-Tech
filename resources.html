@@ -163,7 +163,195 @@
         </div>
       </section>
 
-      <!-- Recommended Tools -->
+      <!-- CSS Properties Cheat Sheet -->
+      <section class="section" id="css-cheatsheet">
+        <div class="section-header reveal">
+          <span class="section-header__label">Reference</span>
+          <h2 class="section-header__title">CSS <span class="text-gradient">Properties</span></h2>
+        </div>
+
+        <h3 style="color: var(--clr-text); font-size: var(--fs-lg); margin-bottom: var(--sp-4);">🎨 Colors & Backgrounds</h3>
+        <div class="cheatsheet reveal" style="margin-bottom: var(--sp-8);">
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">color</div>
+            <p class="cheatsheet__desc">Sets the text color (named, hex, rgb, hsl)</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">background-color</div>
+            <p class="cheatsheet__desc">Sets the element's background color</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">background-image</div>
+            <p class="cheatsheet__desc">Sets a background image: url('...')</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">background-size</div>
+            <p class="cheatsheet__desc">Controls image size: cover, contain, or custom</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">background</div>
+            <p class="cheatsheet__desc">Shorthand for all background properties; also accepts linear-gradient()</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">opacity</div>
+            <p class="cheatsheet__desc">Sets transparency: 0 (invisible) to 1 (opaque)</p>
+          </div>
+        </div>
+
+        <h3 style="color: var(--clr-text); font-size: var(--fs-lg); margin-bottom: var(--sp-4);">🔤 Typography</h3>
+        <div class="cheatsheet reveal" style="margin-bottom: var(--sp-8);">
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">font-family</div>
+            <p class="cheatsheet__desc">Sets the font: 'Inter', Arial, sans-serif</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">font-size</div>
+            <p class="cheatsheet__desc">Sets text size: px, rem, em, %</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">font-weight</div>
+            <p class="cheatsheet__desc">Sets boldness: 100–900, normal, bold</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">line-height</div>
+            <p class="cheatsheet__desc">Sets spacing between text lines: 1.6</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">text-align</div>
+            <p class="cheatsheet__desc">Aligns text: left, center, right, justify</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">text-decoration</div>
+            <p class="cheatsheet__desc">Underline, line-through, none (removes link underline)</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">text-transform</div>
+            <p class="cheatsheet__desc">uppercase, lowercase, capitalize</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">letter-spacing</div>
+            <p class="cheatsheet__desc">Space between individual letters</p>
+          </div>
+        </div>
+
+        <h3 style="color: var(--clr-text); font-size: var(--fs-lg); margin-bottom: var(--sp-4);">📦 Box Model</h3>
+        <div class="cheatsheet reveal" style="margin-bottom: var(--sp-8);">
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">width / height</div>
+            <p class="cheatsheet__desc">Sets element dimensions: px, %, vw, vh, auto</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">max-width / min-width</div>
+            <p class="cheatsheet__desc">Sets maximum/minimum width constraints</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">padding</div>
+            <p class="cheatsheet__desc">Inner spacing (content → border). Shorthand: all, vertical horizontal, or T R B L</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">margin</div>
+            <p class="cheatsheet__desc">Outer spacing (border → neighbors). Use 0 auto to center</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">border</div>
+            <p class="cheatsheet__desc">Shorthand: 2px solid #7c3aed (width, style, color)</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">border-radius</div>
+            <p class="cheatsheet__desc">Rounds corners. Use 50% for a circle</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">box-sizing</div>
+            <p class="cheatsheet__desc">border-box includes padding/border in total size</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">box-shadow</div>
+            <p class="cheatsheet__desc">Adds shadow: x y blur spread color</p>
+          </div>
+        </div>
+
+        <h3 style="color: var(--clr-text); font-size: var(--fs-lg); margin-bottom: var(--sp-4);">📐 Layout</h3>
+        <div class="cheatsheet reveal" style="margin-bottom: var(--sp-8);">
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">display</div>
+            <p class="cheatsheet__desc">block, inline, flex, grid, none, inline-block</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">justify-content</div>
+            <p class="cheatsheet__desc">Flex/Grid main-axis: center, space-between, flex-start</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">align-items</div>
+            <p class="cheatsheet__desc">Flex/Grid cross-axis: center, flex-start, stretch</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">flex-direction</div>
+            <p class="cheatsheet__desc">Flex axis: row (default), column, row-reverse</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">flex-wrap</div>
+            <p class="cheatsheet__desc">wrap items to next line instead of shrinking</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">gap</div>
+            <p class="cheatsheet__desc">Space between flex/grid items (replaces margins)</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">grid-template-columns</div>
+            <p class="cheatsheet__desc">Defines grid columns: 1fr 1fr, repeat(3, 1fr)</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">grid-column / grid-row</div>
+            <p class="cheatsheet__desc">Span grid items: span 2</p>
+          </div>
+        </div>
+
+        <h3 style="color: var(--clr-text); font-size: var(--fs-lg); margin-bottom: var(--sp-4);">📌 Positioning</h3>
+        <div class="cheatsheet reveal" style="margin-bottom: var(--sp-8);">
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">position</div>
+            <p class="cheatsheet__desc">static, relative, absolute, fixed, sticky</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">top / right / bottom / left</div>
+            <p class="cheatsheet__desc">Offset for positioned elements</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">z-index</div>
+            <p class="cheatsheet__desc">Stacking order: higher number = on top</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">overflow</div>
+            <p class="cheatsheet__desc">Handles overflow: visible, hidden, scroll, auto</p>
+          </div>
+        </div>
+
+        <h3 style="color: var(--clr-text); font-size: var(--fs-lg); margin-bottom: var(--sp-4);">✨ Transitions & Animation</h3>
+        <div class="cheatsheet reveal">
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">transition</div>
+            <p class="cheatsheet__desc">Shorthand: property duration easing (e.g., all 0.3s ease)</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">transform</div>
+            <p class="cheatsheet__desc">Visual changes: translateY(), scale(), rotate()</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">animation</div>
+            <p class="cheatsheet__desc">Shorthand: name duration easing iteration</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">@keyframes</div>
+            <p class="cheatsheet__desc">Defines animation steps: from/to or 0%/50%/100%</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">cursor</div>
+            <p class="cheatsheet__desc">Changes mouse cursor: pointer, grab, not-allowed</p>
+          </div>
+        </div>
+      </section>
+
+
       <section class="section" id="tools">
         <div class="section-header reveal">
           <span class="section-header__label">Toolkit</span>

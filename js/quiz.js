@@ -216,10 +216,18 @@ const QuizEngine = (() => {
     q.options.forEach((opt, i) => {
       const div = document.createElement('div');
       div.className = 'quiz-option';
-      div.innerHTML = `
-        <span class="quiz-option__marker">${letters[i]}</span>
-        <span class="quiz-option__text">${opt}</span>
-      `;
+      
+      const marker = document.createElement('span');
+      marker.className = 'quiz-option__marker';
+      marker.textContent = letters[i];
+      
+      const text = document.createElement('span');
+      text.className = 'quiz-option__text';
+      text.textContent = opt;
+      
+      div.appendChild(marker);
+      div.appendChild(text);
+      
       div.addEventListener('click', () => selectOption(i, div));
       optionsContainer.appendChild(div);
     });
