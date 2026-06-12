@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Tutorials — CodeCraft Academy</title>
+  <meta name="description" content="Learn CSS from scratch with 8 interactive lessons covering colors, typography, box model, Flexbox, Grid, and animations.">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-icon">&lt;/&gt;</span>
+        CodeCraft
+      </a>
+      <div class="nav__links" id="nav-links">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="html-tutorials.html" class="nav__link">HTML</a>
+        <a href="css-tutorials.html" class="nav__link active">CSS</a>
+        <a href="playground.html" class="nav__link">Playground</a>
+        <a href="quiz.html" class="nav__link">Quiz</a>
+        <a href="resources.html" class="nav__link">Resources</a>
+      </div>
+      <div class="nav__actions">
+        <div class="nav__xp-badge">
+          <span class="xp-icon">⚡</span>
+          <span id="nav-xp">0 XP</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="nav__mobile-toggle" id="mobile-nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Tutorial Layout -->
+  <div class="tutorials-layout container">
+    <!-- Sidebar -->
+    <aside class="tutorials-sidebar">
+      <div class="sidebar-progress">
+        <div class="sidebar-progress__label">
+          <span>CSS Progress</span>
+          <span id="css-progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-bar__fill" id="css-progress-bar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button class="sidebar-nav__item active" data-lesson="css-1">
+          <span class="sidebar-nav__check" id="check-css-1"></span>
+          1. What is CSS?
+        </button>
+        <button class="sidebar-nav__item" data-lesson="css-2">
+          <span class="sidebar-nav__check" id="check-css-2"></span>
+          2. Colors & Backgrounds
+        </button>
+        <button class="sidebar-nav__item" data-lesson="css-3">
+          <span class="sidebar-nav__check" id="check-css-3"></span>
+          3. Typography
+        </button>
+        <button class="sidebar-nav__item" data-lesson="css-4">
+          <span class="sidebar-nav__check" id="check-css-4"></span>
+          4. The Box Model
+        </button>
+        <button class="sidebar-nav__item" data-lesson="css-5">
+          <span class="sidebar-nav__check" id="check-css-5"></span>
+          5. Flexbox Layout
+        </button>
+        <button class="sidebar-nav__item" data-lesson="css-6">
+          <span class="sidebar-nav__check" id="check-css-6"></span>
+          6. CSS Grid
+        </button>
+        <button class="sidebar-nav__item" data-lesson="css-7">
+          <span class="sidebar-nav__check" id="check-css-7"></span>
+          7. Positioning
+        </button>
+        <button class="sidebar-nav__item" data-lesson="css-8">
+          <span class="sidebar-nav__check" id="check-css-8"></span>
+          8. Transitions & Animations
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="tutorial-content" id="tutorial-content"></main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <span>© 2026 CodeCraft Academy. Made for learning.</span>
+        <div class="footer__social">
+          <a href="#" aria-label="GitHub">⌨️</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/progress.js"></script>
+  <script>
+    const CSS_LESSONS = {
+      'css-1': {
+        title: 'What is CSS?',
+        content: `
+          <div class="tutorial-content__header">
+            <div class="tutorial-content__meta">
+              <span class="badge badge--css">CSS</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">🎨 Lesson 1 · 7 min read</span>
+            </div>
+            <h1>What is CSS?</h1>
+          </div>
+
+          <p><strong>CSS</strong> stands for <strong>Cascading Style Sheets</strong>. If HTML is the skeleton of a webpage, CSS is the <em>skin, clothes, and makeup</em>. It controls how everything looks — colors, fonts, spacing, layouts, and animations.</p>
+
+          <h2>Three Ways to Add CSS</h2>
+
+          <h3>1. Inline CSS (on the element)</h3>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">HTML</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-tag">&lt;p</span> <span class="code-attr">style</span>=<span class="code-value">"color: blue; font-size: 20px;"</span><span class="code-tag">&gt;</span>Blue text<span class="code-tag">&lt;/p&gt;</span></code></pre></div></div>
+
+          <h3>2. Internal CSS (in the &lt;head&gt;)</h3>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">HTML</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-tag">&lt;style&gt;</span>
+  <span class="code-sel">p</span> {
+    <span class="code-prop">color</span>: <span class="code-value">blue</span>;
+    <span class="code-prop">font-size</span>: <span class="code-number">20px</span>;
+  }
+<span class="code-tag">&lt;/style&gt;</span></code></pre></div></div>
+
+          <h3>3. External CSS (separate file) ✅ Best Practice</h3>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">HTML</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-comment">&lt;!-- In your HTML &lt;head&gt; --&gt;</span>
+<span class="code-tag">&lt;link</span> <span class="code-attr">rel</span>=<span class="code-value">"stylesheet"</span> <span class="code-attr">href</span>=<span class="code-value">"styles.css"</span><span class="code-tag">&gt;</span></code></pre></div></div>
+
+          <h2>CSS Selectors</h2>
+          <p>Selectors tell CSS <em>which</em> elements to style:</p>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-comment">/* Element selector - all paragraphs */</span>
+<span class="code-sel">p</span> { <span class="code-prop">color</span>: <span class="code-value">blue</span>; }
+
+<span class="code-comment">/* Class selector - elements with class="highlight" */</span>
+<span class="code-sel">.highlight</span> { <span class="code-prop">background</span>: <span class="code-value">yellow</span>; }
+
+<span class="code-comment">/* ID selector - the element with id="hero" */</span>
+<span class="code-sel">#hero</span> { <span class="code-prop">font-size</span>: <span class="code-number">3rem</span>; }
+
+<span class="code-comment">/* Universal selector - everything */</span>
+<span class="code-sel">*</span> { <span class="code-prop">margin</span>: <span class="code-number">0</span>; }</code></pre></div></div>
+
+          <div class="callout callout--success">
+            <span class="callout__icon">🎯</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Takeaways</div>
+              <p class="callout__text">CSS styles HTML elements. Use external stylesheets for best practice. Selectors target elements by tag name, class (<code>.</code>), or ID (<code>#</code>). CSS follows a <code>selector { property: value; }</code> pattern.</p>
+            </div>
+          </div>
+        `
+      },
+
+      'css-2': {
+        title: 'Colors & Backgrounds',
+        content: `
+          <div class="tutorial-content__header">
+            <div class="tutorial-content__meta">
+              <span class="badge badge--css">CSS</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">🎨 Lesson 2 · 7 min read</span>
+            </div>
+            <h1>Colors & Backgrounds</h1>
+          </div>
+
+          <p>Color brings your website to life! CSS supports many ways to define colors.</p>
+
+          <h2>Color Formats</h2>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-sel">h1</span> {
+  <span class="code-comment">/* Named colors */</span>
+  <span class="code-prop">color</span>: <span class="code-value">tomato</span>;
+
+  <span class="code-comment">/* Hex (most common) */</span>
+  <span class="code-prop">color</span>: <span class="code-value">#ff6347</span>;
+
+  <span class="code-comment">/* RGB */</span>
+  <span class="code-prop">color</span>: <span class="code-value">rgb(255, 99, 71)</span>;
+
+  <span class="code-comment">/* RGBA (with transparency) */</span>
+  <span class="code-prop">color</span>: <span class="code-value">rgba(255, 99, 71, 0.5)</span>;
+
+  <span class="code-comment">/* HSL (hue, saturation, lightness) */</span>
+  <span class="code-prop">color</span>: <span class="code-value">hsl(9, 100%, 64%)</span>;
+}</code></pre></div></div>
+
+          <h2>Background Properties</h2>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-sel">.hero</span> {
+  <span class="code-comment">/* Solid color */</span>
+  <span class="code-prop">background-color</span>: <span class="code-value">#1a1a2e</span>;
+
+  <span class="code-comment">/* Gradient */</span>
+  <span class="code-prop">background</span>: <span class="code-value">linear-gradient(135deg, #667eea, #764ba2)</span>;
+
+  <span class="code-comment">/* Image */</span>
+  <span class="code-prop">background-image</span>: <span class="code-value">url('bg.jpg')</span>;
+  <span class="code-prop">background-size</span>: <span class="code-value">cover</span>;
+  <span class="code-prop">background-position</span>: <span class="code-value">center</span>;
+}</code></pre></div></div>
+
+          <div class="callout callout--tip">
+            <span class="callout__icon">💡</span>
+            <div class="callout__content">
+              <div class="callout__title">HSL is Your Friend</div>
+              <p class="callout__text">HSL is the most intuitive format: <strong>Hue</strong> (0-360 on the color wheel), <strong>Saturation</strong> (0-100%), <strong>Lightness</strong> (0-100%). It's easy to create color variations by adjusting just one value!</p>
+            </div>
+          </div>
+
+          <div class="callout callout--success">
+            <span class="callout__icon">🎯</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Takeaways</div>
+              <p class="callout__text">CSS supports named colors, hex, RGB, RGBA, and HSL. Use <code>background-color</code> for solid colors, <code>linear-gradient()</code> for gradients, and <code>background-image</code> for images with <code>background-size: cover</code>.</p>
+            </div>
+          </div>
+        `
+      },
+
+      'css-3': {
+        title: 'Typography',
+        content: `
+          <div class="tutorial-content__header">
+            <div class="tutorial-content__meta">
+              <span class="badge badge--css">CSS</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">🎨 Lesson 3 · 7 min read</span>
+            </div>
+            <h1>Typography</h1>
+          </div>
+
+          <p>Good typography makes content readable and beautiful. Let's explore the key CSS properties for styling text.</p>
+
+          <h2>Font Properties</h2>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-sel">body</span> {
+  <span class="code-prop">font-family</span>: <span class="code-value">'Inter', Arial, sans-serif</span>;
+  <span class="code-prop">font-size</span>: <span class="code-number">16px</span>;
+  <span class="code-prop">font-weight</span>: <span class="code-number">400</span>;        <span class="code-comment">/* 100-900, or bold */</span>
+  <span class="code-prop">line-height</span>: <span class="code-number">1.6</span>;        <span class="code-comment">/* spacing between lines */</span>
+  <span class="code-prop">letter-spacing</span>: <span class="code-number">0.02em</span>;  <span class="code-comment">/* space between letters */</span>
+}
+
+<span class="code-sel">h1</span> {
+  <span class="code-prop">font-size</span>: <span class="code-number">3rem</span>;          <span class="code-comment">/* relative to root font size */</span>
+  <span class="code-prop">font-weight</span>: <span class="code-number">700</span>;
+  <span class="code-prop">text-transform</span>: <span class="code-value">uppercase</span>;
+}</code></pre></div></div>
+
+          <h2>Text Alignment & Decoration</h2>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-sel">.centered</span> { <span class="code-prop">text-align</span>: <span class="code-value">center</span>; }
+<span class="code-sel">.right</span>    { <span class="code-prop">text-align</span>: <span class="code-value">right</span>; }
+
+<span class="code-sel">a</span> { <span class="code-prop">text-decoration</span>: <span class="code-value">none</span>; }  <span class="code-comment">/* remove underline */</span>
+<span class="code-sel">.underline</span> { <span class="code-prop">text-decoration</span>: <span class="code-value">underline</span>; }</code></pre></div></div>
+
+          <h2>Using Google Fonts</h2>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">HTML</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-comment">&lt;!-- Add in your &lt;head&gt; --&gt;</span>
+<span class="code-tag">&lt;link</span> <span class="code-attr">href</span>=<span class="code-value">"https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"</span> <span class="code-attr">rel</span>=<span class="code-value">"stylesheet"</span><span class="code-tag">&gt;</span></code></pre></div></div>
+
+          <div class="callout callout--success">
+            <span class="callout__icon">🎯</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Takeaways</div>
+              <p class="callout__text">Control fonts with <code>font-family</code>, <code>font-size</code>, <code>font-weight</code>, and <code>line-height</code>. Use <code>rem</code> for responsive sizing. Import custom fonts from Google Fonts for professional typography.</p>
+            </div>
+          </div>
+        `
+      },
+
+      'css-4': {
+        title: 'The Box Model',
+        content: `
+          <div class="tutorial-content__header">
+            <div class="tutorial-content__meta">
+              <span class="badge badge--css">CSS</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">🎨 Lesson 4 · 8 min read</span>
+            </div>
+            <h1>The Box Model</h1>
+          </div>
+
+          <p>Every HTML element is a <strong>rectangular box</strong>. The CSS box model defines how the size of that box is calculated. Understanding it is <em>essential</em> for layout work.</p>
+
+          <h2>The Four Layers</h2>
+          <p>From inside to outside:</p>
+          <ol>
+            <li><strong>Content</strong> — The actual text, image, etc.</li>
+            <li><strong>Padding</strong> — Space <em>inside</em> the element (between content and border)</li>
+            <li><strong>Border</strong> — The edge of the element</li>
+            <li><strong>Margin</strong> — Space <em>outside</em> the element (between this and other elements)</li>
+          </ol>
+
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-sel">.box</span> {
+  <span class="code-prop">width</span>: <span class="code-number">300px</span>;
+  <span class="code-prop">padding</span>: <span class="code-number">20px</span>;           <span class="code-comment">/* all sides */</span>
+  <span class="code-prop">border</span>: <span class="code-number">2px</span> <span class="code-value">solid</span> <span class="code-value">#7c3aed</span>;
+  <span class="code-prop">margin</span>: <span class="code-number">16px</span>;             <span class="code-comment">/* all sides */</span>
+
+  <span class="code-comment">/* Shorthand: top right bottom left */</span>
+  <span class="code-prop">padding</span>: <span class="code-number">10px 20px 10px 20px</span>;
+  <span class="code-comment">/* Shorthand: vertical horizontal */</span>
+  <span class="code-prop">margin</span>: <span class="code-number">0 auto</span>;           <span class="code-comment">/* centers horizontally */</span>
+}</code></pre></div></div>
+
+          <div class="callout callout--warning">
+            <span class="callout__icon">⚠️</span>
+            <div class="callout__content">
+              <div class="callout__title">box-sizing: border-box</div>
+              <p class="callout__text">By default, <code>width</code> only sets the content width. Padding and border are <em>added</em> on top! Use <code>box-sizing: border-box</code> to include padding and border in the total width. Most developers set this globally with <code>* { box-sizing: border-box; }</code>.</p>
+            </div>
+          </div>
+
+          <div class="callout callout--success">
+            <span class="callout__icon">🎯</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Takeaways</div>
+              <p class="callout__text">Every element is a box with content → padding → border → margin. Use <code>box-sizing: border-box</code> globally. Use <code>margin: 0 auto</code> to center block elements. Padding = inside spacing, margin = outside spacing.</p>
+            </div>
+          </div>
+        `
+      },
+
+      'css-5': {
+        title: 'Flexbox Layout',
+        content: `
+          <div class="tutorial-content__header">
+            <div class="tutorial-content__meta">
+              <span class="badge badge--css">CSS</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">🎨 Lesson 5 · 9 min read</span>
+            </div>
+            <h1>Flexbox Layout</h1>
+          </div>
+
+          <p>Flexbox is the most popular CSS layout tool. It makes it easy to align, distribute, and reorder items in one dimension (row or column).</p>
+
+          <h2>Creating a Flex Container</h2>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-sel">.container</span> {
+  <span class="code-prop">display</span>: <span class="code-value">flex</span>;
+  <span class="code-prop">gap</span>: <span class="code-number">20px</span>;                <span class="code-comment">/* space between items */</span>
+}
+
+<span class="code-comment">/* Direction */</span>
+<span class="code-sel">.row</span>    { <span class="code-prop">flex-direction</span>: <span class="code-value">row</span>; }      <span class="code-comment">/* default, horizontal */</span>
+<span class="code-sel">.column</span> { <span class="code-prop">flex-direction</span>: <span class="code-value">column</span>; }   <span class="code-comment">/* vertical */</span></code></pre></div></div>
+
+          <h2>Alignment</h2>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-sel">.container</span> {
+  <span class="code-prop">display</span>: <span class="code-value">flex</span>;
+
+  <span class="code-comment">/* Main axis (horizontal in row) */</span>
+  <span class="code-prop">justify-content</span>: <span class="code-value">center</span>;       <span class="code-comment">/* center, flex-start, flex-end, space-between, space-around */</span>
+
+  <span class="code-comment">/* Cross axis (vertical in row) */</span>
+  <span class="code-prop">align-items</span>: <span class="code-value">center</span>;           <span class="code-comment">/* center, flex-start, flex-end, stretch */</span>
+
+  <span class="code-comment">/* Wrap to next line */</span>
+  <span class="code-prop">flex-wrap</span>: <span class="code-value">wrap</span>;
+}</code></pre></div></div>
+
+          <h2>The Perfect Center</h2>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-comment">/* Center anything, both horizontally and vertically */</span>
+<span class="code-sel">.center-me</span> {
+  <span class="code-prop">display</span>: <span class="code-value">flex</span>;
+  <span class="code-prop">justify-content</span>: <span class="code-value">center</span>;
+  <span class="code-prop">align-items</span>: <span class="code-value">center</span>;
+  <span class="code-prop">min-height</span>: <span class="code-number">100vh</span>;
+}</code></pre></div></div>
+
+          <div class="callout callout--tip">
+            <span class="callout__icon">💡</span>
+            <div class="callout__content">
+              <div class="callout__title">Flex vs Grid</div>
+              <p class="callout__text">Flexbox is best for <strong>one-dimensional</strong> layouts (a single row or column). For <strong>two-dimensional</strong> layouts (rows AND columns), use CSS Grid (next lesson).</p>
+            </div>
+          </div>
+
+          <div class="callout callout--success">
+            <span class="callout__icon">🎯</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Takeaways</div>
+              <p class="callout__text"><code>display: flex</code> turns an element into a flex container. Use <code>justify-content</code> for main-axis alignment, <code>align-items</code> for cross-axis. <code>gap</code> adds space between items. <code>flex-wrap: wrap</code> allows wrapping.</p>
+            </div>
+          </div>
+        `
+      },
+
+      'css-6': {
+        title: 'CSS Grid',
+        content: `
+          <div class="tutorial-content__header">
+            <div class="tutorial-content__meta">
+              <span class="badge badge--css">CSS</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">🎨 Lesson 6 · 8 min read</span>
+            </div>
+            <h1>CSS Grid</h1>
+          </div>
+
+          <p>CSS Grid is the ultimate layout tool for creating two-dimensional layouts with rows <em>and</em> columns.</p>
+
+          <h2>Creating a Grid</h2>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-sel">.grid</span> {
+  <span class="code-prop">display</span>: <span class="code-value">grid</span>;
+  <span class="code-prop">grid-template-columns</span>: <span class="code-number">1fr 1fr 1fr</span>;  <span class="code-comment">/* 3 equal columns */</span>
+  <span class="code-prop">gap</span>: <span class="code-number">20px</span>;
+}
+
+<span class="code-comment">/* Responsive grid */</span>
+<span class="code-sel">.responsive-grid</span> {
+  <span class="code-prop">display</span>: <span class="code-value">grid</span>;
+  <span class="code-prop">grid-template-columns</span>: <span class="code-value">repeat(auto-fill, minmax(250px, 1fr))</span>;
+  <span class="code-prop">gap</span>: <span class="code-number">20px</span>;
+}</code></pre></div></div>
+
+          <h2>The <code>fr</code> Unit</h2>
+          <p>The <code>fr</code> (fraction) unit divides available space proportionally:</p>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-comment">/* Sidebar (1/4) + Main content (3/4) */</span>
+<span class="code-sel">.layout</span> {
+  <span class="code-prop">grid-template-columns</span>: <span class="code-number">1fr 3fr</span>;
+}</code></pre></div></div>
+
+          <h2>Spanning Rows & Columns</h2>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-sel">.wide-item</span> {
+  <span class="code-prop">grid-column</span>: <span class="code-value">span 2</span>;    <span class="code-comment">/* takes up 2 columns */</span>
+}
+
+<span class="code-sel">.tall-item</span> {
+  <span class="code-prop">grid-row</span>: <span class="code-value">span 2</span>;       <span class="code-comment">/* takes up 2 rows */</span>
+}</code></pre></div></div>
+
+          <div class="callout callout--success">
+            <span class="callout__icon">🎯</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Takeaways</div>
+              <p class="callout__text"><code>display: grid</code> creates a grid container. Use <code>grid-template-columns</code> to define columns. <code>fr</code> units divide space proportionally. <code>repeat(auto-fill, minmax())</code> creates responsive grids automatically.</p>
+            </div>
+          </div>
+        `
+      },
+
+      'css-7': {
+        title: 'Positioning',
+        content: `
+          <div class="tutorial-content__header">
+            <div class="tutorial-content__meta">
+              <span class="badge badge--css">CSS</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">🎨 Lesson 7 · 7 min read</span>
+            </div>
+            <h1>Positioning</h1>
+          </div>
+
+          <p>The <code>position</code> property controls how elements are placed in the page flow.</p>
+
+          <h2>Position Values</h2>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-comment">/* Default — in the normal flow */</span>
+<span class="code-sel">.static</span> { <span class="code-prop">position</span>: <span class="code-value">static</span>; }
+
+<span class="code-comment">/* Offset from its normal position */</span>
+<span class="code-sel">.relative</span> {
+  <span class="code-prop">position</span>: <span class="code-value">relative</span>;
+  <span class="code-prop">top</span>: <span class="code-number">10px</span>;
+  <span class="code-prop">left</span>: <span class="code-number">20px</span>;
+}
+
+<span class="code-comment">/* Removed from flow, relative to positioned ancestor */</span>
+<span class="code-sel">.absolute</span> {
+  <span class="code-prop">position</span>: <span class="code-value">absolute</span>;
+  <span class="code-prop">top</span>: <span class="code-number">0</span>;
+  <span class="code-prop">right</span>: <span class="code-number">0</span>;
+}
+
+<span class="code-comment">/* Stays fixed on screen during scroll */</span>
+<span class="code-sel">.fixed</span> {
+  <span class="code-prop">position</span>: <span class="code-value">fixed</span>;
+  <span class="code-prop">top</span>: <span class="code-number">0</span>;
+  <span class="code-prop">left</span>: <span class="code-number">0</span>;
+  <span class="code-prop">width</span>: <span class="code-number">100%</span>;
+}
+
+<span class="code-comment">/* Acts like relative, but sticks when scrolled */</span>
+<span class="code-sel">.sticky</span> {
+  <span class="code-prop">position</span>: <span class="code-value">sticky</span>;
+  <span class="code-prop">top</span>: <span class="code-number">0</span>;
+}</code></pre></div></div>
+
+          <h2>Z-Index (Stacking Order)</h2>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-comment">/* Higher z-index = on top */</span>
+<span class="code-sel">.dropdown</span> { <span class="code-prop">z-index</span>: <span class="code-number">100</span>; }
+<span class="code-sel">.modal</span>    { <span class="code-prop">z-index</span>: <span class="code-number">200</span>; }
+<span class="code-sel">.tooltip</span>  { <span class="code-prop">z-index</span>: <span class="code-number">300</span>; }</code></pre></div></div>
+
+          <div class="callout callout--tip">
+            <span class="callout__icon">💡</span>
+            <div class="callout__content">
+              <div class="callout__title">When to Use Each</div>
+              <p class="callout__text"><strong>Fixed</strong> → navbars, back-to-top buttons. <strong>Sticky</strong> → table headers, sidebar nav. <strong>Absolute</strong> → overlays, badges, tooltips (inside a relative parent). <strong>Relative</strong> → mostly used as a container for absolute children.</p>
+            </div>
+          </div>
+
+          <div class="callout callout--success">
+            <span class="callout__icon">🎯</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Takeaways</div>
+              <p class="callout__text"><code>static</code> is the default. <code>relative</code> offsets from normal position. <code>absolute</code> positions relative to its nearest positioned ancestor. <code>fixed</code> stays on screen. <code>sticky</code> sticks when scrolled. <code>z-index</code> controls stacking.</p>
+            </div>
+          </div>
+        `
+      },
+
+      'css-8': {
+        title: 'Transitions & Animations',
+        content: `
+          <div class="tutorial-content__header">
+            <div class="tutorial-content__meta">
+              <span class="badge badge--css">CSS</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">🎨 Lesson 8 · 9 min read</span>
+            </div>
+            <h1>Transitions & Animations</h1>
+          </div>
+
+          <p>Animations make your website feel <em>alive</em>! CSS provides two tools: <strong>transitions</strong> for simple changes and <strong>animations</strong> for complex sequences.</p>
+
+          <h2>CSS Transitions</h2>
+          <p>Transitions smoothly animate changes between two states (like hover effects):</p>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-sel">.button</span> {
+  <span class="code-prop">background</span>: <span class="code-value">#7c3aed</span>;
+  <span class="code-prop">color</span>: <span class="code-value">white</span>;
+  <span class="code-prop">padding</span>: <span class="code-number">12px 24px</span>;
+  <span class="code-prop">border-radius</span>: <span class="code-number">8px</span>;
+
+  <span class="code-comment">/* The magic line! */</span>
+  <span class="code-prop">transition</span>: <span class="code-value">all 0.3s ease</span>;
+}
+
+<span class="code-sel">.button:hover</span> {
+  <span class="code-prop">background</span>: <span class="code-value">#6d28d9</span>;
+  <span class="code-prop">transform</span>: <span class="code-value">translateY(-2px)</span>;
+  <span class="code-prop">box-shadow</span>: <span class="code-number">0 4px 12px</span> <span class="code-value">rgba(124, 58, 237, 0.4)</span>;
+}</code></pre></div></div>
+
+          <h2>CSS Transform</h2>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-sel">.card</span>:hover {
+  <span class="code-prop">transform</span>: <span class="code-value">translateY(-8px)</span>;     <span class="code-comment">/* move up */</span>
+  <span class="code-prop">transform</span>: <span class="code-value">scale(1.05)</span>;          <span class="code-comment">/* grow 5% */</span>
+  <span class="code-prop">transform</span>: <span class="code-value">rotate(5deg)</span>;         <span class="code-comment">/* tilt */</span>
+  <span class="code-prop">transform</span>: <span class="code-value">translateX(10px) scale(1.02)</span>; <span class="code-comment">/* combine! */</span>
+}</code></pre></div></div>
+
+          <h2>CSS Keyframe Animations</h2>
+          <div class="code-block"><div class="code-block__header"><div class="code-block__dots"><span class="code-block__dot code-block__dot--red"></span><span class="code-block__dot code-block__dot--yellow"></span><span class="code-block__dot code-block__dot--green"></span></div><span class="code-block__lang">CSS</span><button class="code-block__copy">Copy</button></div><div class="code-block__body"><pre><code><span class="code-comment">/* Define the animation */</span>
+<span class="code-keyword">@keyframes</span> <span class="code-sel">bounce</span> {
+  <span class="code-number">0%</span>, <span class="code-number">100%</span> { <span class="code-prop">transform</span>: <span class="code-value">translateY(0)</span>; }
+  <span class="code-number">50%</span>       { <span class="code-prop">transform</span>: <span class="code-value">translateY(-20px)</span>; }
+}
+
+<span class="code-comment">/* Apply the animation */</span>
+<span class="code-sel">.bouncy</span> {
+  <span class="code-prop">animation</span>: <span class="code-value">bounce 1s ease infinite</span>;
+}</code></pre></div></div>
+
+          <div class="callout callout--tip">
+            <span class="callout__icon">💡</span>
+            <div class="callout__content">
+              <div class="callout__title">Performance Tip</div>
+              <p class="callout__text">Only animate <code>transform</code> and <code>opacity</code> for smooth 60fps animations. Animating properties like <code>width</code>, <code>height</code>, or <code>margin</code> causes expensive layout recalculations.</p>
+            </div>
+          </div>
+
+          <div class="callout callout--success">
+            <span class="callout__icon">🎯</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Takeaways</div>
+              <p class="callout__text"><code>transition</code> smoothly animates property changes. <code>transform</code> moves, scales, and rotates elements. <code>@keyframes</code> define complex animation sequences. Stick to animating <code>transform</code> and <code>opacity</code> for best performance.</p>
+            </div>
+          </div>
+
+          <div class="callout callout--info" style="margin-top: var(--sp-8);">
+            <span class="callout__icon">🎉</span>
+            <div class="callout__content">
+              <div class="callout__title">You've Completed All CSS Lessons!</div>
+              <p class="callout__text">Amazing work! You now have a solid foundation in CSS. Time to put it all together — try the <a href="playground.html">Code Playground</a> or test yourself with a <a href="quiz.html">Quiz</a>!</p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    /* ===== TUTORIAL NAVIGATION ===== */
+    const lessonKeys = Object.keys(CSS_LESSONS);
+    let currentLesson = 'css-1';
+
+    function loadLesson(lessonId) {
+      const lesson = CSS_LESSONS[lessonId];
+      if (!lesson) return;
+
+      currentLesson = lessonId;
+      const contentEl = document.getElementById('tutorial-content');
+
+      const currentIdx = lessonKeys.indexOf(lessonId);
+      const prevLesson = currentIdx > 0 ? lessonKeys[currentIdx - 1] : null;
+      const nextLesson = currentIdx < lessonKeys.length - 1 ? lessonKeys[currentIdx + 1] : null;
+
+      let navHTML = '<div class="lesson-nav">';
+      if (prevLesson) {
+        navHTML += `<a href="#" class="lesson-nav__btn" onclick="loadLesson('${prevLesson}'); return false;">
+          <div><span class="lesson-nav__direction">← Previous</span><span class="lesson-nav__title">${CSS_LESSONS[prevLesson].title}</span></div>
+        </a>`;
+      } else {
+        navHTML += '<div></div>';
+      }
+      if (nextLesson) {
+        navHTML += `<a href="#" class="lesson-nav__btn" onclick="loadLesson('${nextLesson}'); return false;" style="text-align: right;">
+          <div><span class="lesson-nav__direction">Next →</span><span class="lesson-nav__title">${CSS_LESSONS[nextLesson].title}</span></div>
+        </a>`;
+      }
+      navHTML += '</div>';
+
+      const isCompleted = ProgressManager.isLessonCompleted(lessonId);
+      const completeBtn = isCompleted
+        ? '<div style="text-align:center; margin-top: var(--sp-6);"><span class="badge badge--new" style="font-size: var(--fs-sm); padding: var(--sp-2) var(--sp-5);">✓ Completed</span></div>'
+        : `<div style="text-align:center; margin-top: var(--sp-6);"><button class="btn btn--primary" onclick="markComplete('${lessonId}')">✓ Mark as Complete</button></div>`;
+
+      const helpfulHTML = `
+        <div class="helpful">
+          <p class="helpful__label">Was this lesson helpful?</p>
+          <button class="helpful__btn" onclick="this.classList.add('voted'); showToast('👍', 'Thanks!', 'Glad you found it helpful')">👍</button>
+          <button class="helpful__btn" onclick="this.classList.add('voted'); showToast('📝', 'Thanks!', 'We\\'ll work on improving this')">👎</button>
+        </div>
+      `;
+
+      contentEl.innerHTML = lesson.content + completeBtn + helpfulHTML + navHTML;
+
+      document.querySelectorAll('.sidebar-nav__item').forEach(item => {
+        item.classList.toggle('active', item.dataset.lesson === lessonId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      initCopyButtons();
+    }
+
+    function markComplete(lessonId) {
+      ProgressManager.completeLesson(lessonId);
+      loadLesson(lessonId);
+      updateSidebarProgress();
+    }
+
+    function updateSidebarProgress() {
+      const stats = ProgressManager.getCompletionStats();
+      document.getElementById('css-progress-percent').textContent = stats.css.percent + '%';
+      document.getElementById('css-progress-bar').style.width = stats.css.percent + '%';
+
+      lessonKeys.forEach(key => {
+        const check = document.getElementById('check-' + key);
+        const navItem = document.querySelector(`[data-lesson="${key}"]`);
+        if (ProgressManager.isLessonCompleted(key)) {
+          if (check) check.textContent = '✓';
+          if (navItem) navItem.classList.add('completed');
+        }
+      });
+    }
+
+    document.querySelectorAll('.sidebar-nav__item').forEach(item => {
+      item.addEventListener('click', () => {
+        loadLesson(item.dataset.lesson);
+      });
+    });
+
+    loadLesson('css-1');
+    updateSidebarProgress();
+
+    window.loadLesson = loadLesson;
+    window.markComplete = markComplete;
+  </script>
+</body>
+</html>

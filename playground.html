@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Playground — CodeCraft Academy</title>
+  <meta name="description" content="Write HTML and CSS code and see live results instantly. Experiment with templates and preview on different screen sizes.">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-icon">&lt;/&gt;</span>
+        CodeCraft
+      </a>
+      <div class="nav__links" id="nav-links">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="html-tutorials.html" class="nav__link">HTML</a>
+        <a href="css-tutorials.html" class="nav__link">CSS</a>
+        <a href="playground.html" class="nav__link active">Playground</a>
+        <a href="quiz.html" class="nav__link">Quiz</a>
+        <a href="resources.html" class="nav__link">Resources</a>
+      </div>
+      <div class="nav__actions">
+        <div class="nav__xp-badge">
+          <span class="xp-icon">⚡</span>
+          <span id="nav-xp">0 XP</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="nav__mobile-toggle" id="mobile-nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Playground -->
+  <div class="playground-layout">
+    <!-- Toolbar -->
+    <div class="playground__toolbar">
+      <div class="playground__toolbar-left">
+        <span style="font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--clr-text);">🧪 Code Playground</span>
+
+        <select id="template-select" class="form-select" style="width: auto; padding: var(--sp-1) var(--sp-3); font-size: var(--fs-xs); background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: var(--radius-md); cursor: pointer;">
+          <option value="first_page">My First Page</option>
+          <option value="card_layout">Card Layout</option>
+          <option value="photo_gallery">Photo Gallery</option>
+          <option value="blank">Blank</option>
+        </select>
+      </div>
+
+      <div class="playground__toolbar-right">
+        <button class="btn btn--ghost btn--sm" data-preview-mode="desktop" title="Desktop preview">🖥️</button>
+        <button class="btn btn--ghost btn--sm" data-preview-mode="tablet" title="Tablet preview">📱</button>
+        <button class="btn btn--ghost btn--sm" data-preview-mode="mobile" title="Mobile preview">📲</button>
+        <span style="width: 1px; height: 20px; background: var(--clr-border); margin: 0 4px;"></span>
+        <button class="btn btn--ghost btn--sm" id="playground-reset" title="Reset code">🔄 Reset</button>
+      </div>
+    </div>
+
+    <!-- Panes -->
+    <div class="playground__panes">
+      <!-- Editors -->
+      <div class="playground__editors">
+        <div class="playground__editor">
+          <div class="playground__editor-header">
+            <span class="playground__editor-label">
+              <span style="color: hsl(15, 80%, 60%);">●</span> HTML
+            </span>
+            <button class="btn btn--ghost btn--sm" id="copy-html" style="font-size: var(--fs-xs);">📋 Copy</button>
+          </div>
+          <textarea class="playground__textarea" id="html-editor" spellcheck="false" placeholder="Write your HTML here..."></textarea>
+        </div>
+
+        <div class="playground__editor">
+          <div class="playground__editor-header">
+            <span class="playground__editor-label">
+              <span style="color: hsl(210, 80%, 65%);">●</span> CSS
+            </span>
+            <button class="btn btn--ghost btn--sm" id="copy-css" style="font-size: var(--fs-xs);">📋 Copy</button>
+          </div>
+          <textarea class="playground__textarea" id="css-editor" spellcheck="false" placeholder="Write your CSS here..."></textarea>
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div class="playground__preview">
+        <div class="playground__preview-header">
+          <span class="playground__preview-label">
+            <span style="color: var(--clr-success);">●</span> Preview
+          </span>
+          <span style="font-size: var(--fs-xs); color: var(--clr-text-muted);">Auto-updates as you type</span>
+        </div>
+        <iframe id="preview-frame" class="playground__iframe" title="Live preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/playground.js"></script>
+</body>
+</html>

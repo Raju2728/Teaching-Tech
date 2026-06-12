@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources — CodeCraft Academy</title>
+  <meta name="description" content="HTML & CSS cheat sheets, recommended tools, glossary, and helpful links for web development beginners.">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-icon">&lt;/&gt;</span>
+        CodeCraft
+      </a>
+      <div class="nav__links" id="nav-links">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="html-tutorials.html" class="nav__link">HTML</a>
+        <a href="css-tutorials.html" class="nav__link">CSS</a>
+        <a href="playground.html" class="nav__link">Playground</a>
+        <a href="quiz.html" class="nav__link">Quiz</a>
+        <a href="resources.html" class="nav__link active">Resources</a>
+      </div>
+      <div class="nav__actions">
+        <div class="nav__xp-badge">
+          <span class="xp-icon">⚡</span>
+          <span id="nav-xp">0 XP</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="nav__mobile-toggle" id="mobile-nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Resources Layout -->
+  <div class="resources-layout">
+    <div class="container">
+      <!-- Header -->
+      <div class="section-header" style="padding-top: var(--sp-8);">
+        <span class="section-header__label">Resources</span>
+        <h1 class="section-header__title">Everything You <span class="text-gradient">Need</span></h1>
+        <p class="section-header__desc">Cheat sheets, tools, references, and more to support your learning journey.</p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="resources__grid reveal" style="margin-bottom: var(--sp-16);">
+        <div class="card resource-card">
+          <div class="resource-card__emoji">📋</div>
+          <h3 class="card__title">HTML Cheat Sheet</h3>
+          <p class="card__description">Quick reference of all essential HTML tags with descriptions and usage examples.</p>
+          <span class="resource-card__link">View below ↓</span>
+        </div>
+
+        <div class="card resource-card">
+          <div class="resource-card__emoji">🎨</div>
+          <h3 class="card__title">CSS Properties</h3>
+          <p class="card__description">Common CSS properties organized by category — colors, layout, text, and more.</p>
+          <span class="resource-card__link">View below ↓</span>
+        </div>
+
+        <a href="playground.html" class="card resource-card">
+          <div class="resource-card__emoji">🧪</div>
+          <h3 class="card__title">Code Playground</h3>
+          <p class="card__description">Write and test HTML & CSS code instantly with our live editor and preview.</p>
+          <span class="resource-card__link">Open Playground →</span>
+        </a>
+      </div>
+
+      <!-- HTML Cheat Sheet -->
+      <section class="section" id="cheatsheet">
+        <div class="section-header reveal">
+          <span class="section-header__label">Reference</span>
+          <h2 class="section-header__title">HTML <span class="text-gradient">Cheat Sheet</span></h2>
+        </div>
+
+        <div class="cheatsheet reveal">
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;!DOCTYPE html&gt;</div>
+            <p class="cheatsheet__desc">Declares the document as HTML5</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;html&gt;</div>
+            <p class="cheatsheet__desc">Root element of the page</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;head&gt;</div>
+            <p class="cheatsheet__desc">Contains metadata (title, links, meta tags)</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;body&gt;</div>
+            <p class="cheatsheet__desc">Contains all visible page content</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;h1&gt; – &lt;h6&gt;</div>
+            <p class="cheatsheet__desc">Headings from largest to smallest</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;p&gt;</div>
+            <p class="cheatsheet__desc">Paragraph of text</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;a href="url"&gt;</div>
+            <p class="cheatsheet__desc">Hyperlink to another page</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;img src="" alt=""&gt;</div>
+            <p class="cheatsheet__desc">Image (self-closing)</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;ul&gt; / &lt;ol&gt;</div>
+            <p class="cheatsheet__desc">Unordered / ordered list</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;li&gt;</div>
+            <p class="cheatsheet__desc">List item</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;table&gt;</div>
+            <p class="cheatsheet__desc">Table container</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;tr&gt; / &lt;td&gt; / &lt;th&gt;</div>
+            <p class="cheatsheet__desc">Table row / data cell / header cell</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;form&gt;</div>
+            <p class="cheatsheet__desc">Form container for user input</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;input type=""&gt;</div>
+            <p class="cheatsheet__desc">Input field (text, email, password, etc.)</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;button&gt;</div>
+            <p class="cheatsheet__desc">Clickable button</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;div&gt; / &lt;span&gt;</div>
+            <p class="cheatsheet__desc">Generic block / inline container</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;strong&gt; / &lt;em&gt;</div>
+            <p class="cheatsheet__desc">Bold (important) / italic (emphasis)</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;br&gt; / &lt;hr&gt;</div>
+            <p class="cheatsheet__desc">Line break / horizontal rule</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;header&gt; / &lt;footer&gt;</div>
+            <p class="cheatsheet__desc">Semantic header / footer sections</p>
+          </div>
+          <div class="cheatsheet__item">
+            <div class="cheatsheet__tag">&lt;nav&gt; / &lt;main&gt;</div>
+            <p class="cheatsheet__desc">Navigation / main content area</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recommended Tools -->
+      <section class="section" id="tools">
+        <div class="section-header reveal">
+          <span class="section-header__label">Toolkit</span>
+          <h2 class="section-header__title">Recommended <span class="text-gradient">Tools</span></h2>
+        </div>
+
+        <div class="resources__grid reveal">
+          <div class="card">
+            <div class="card__icon">💻</div>
+            <h3 class="card__title">VS Code</h3>
+            <p class="card__description">The most popular free code editor. Install the "Live Server" extension to preview your pages with auto-reload.</p>
+            <a href="https://code.visualstudio.com/" target="_blank" class="resource-card__link">Download →</a>
+          </div>
+
+          <div class="card">
+            <div class="card__icon">🔍</div>
+            <h3 class="card__title">Browser DevTools</h3>
+            <p class="card__description">Press F12 in any browser to inspect elements, test CSS changes, and debug layout issues in real time.</p>
+            <a href="https://developer.chrome.com/docs/devtools/" target="_blank" class="resource-card__link">Learn more →</a>
+          </div>
+
+          <div class="card">
+            <div class="card__icon">🎮</div>
+            <h3 class="card__title">CodePen</h3>
+            <p class="card__description">An online playground for testing HTML, CSS, and JavaScript snippets. Great for sharing code with others.</p>
+            <a href="https://codepen.io/" target="_blank" class="resource-card__link">Visit →</a>
+          </div>
+
+          <div class="card">
+            <div class="card__icon">🎨</div>
+            <h3 class="card__title">Coolors</h3>
+            <p class="card__description">Generate beautiful color palettes instantly. Press spacebar to get a new scheme. Export as CSS variables.</p>
+            <a href="https://coolors.co/" target="_blank" class="resource-card__link">Try it →</a>
+          </div>
+
+          <div class="card">
+            <div class="card__icon">🔤</div>
+            <h3 class="card__title">Google Fonts</h3>
+            <p class="card__description">Free, professional fonts you can add to any website with a single line of code. Over 1,500 font families.</p>
+            <a href="https://fonts.google.com/" target="_blank" class="resource-card__link">Browse fonts →</a>
+          </div>
+
+          <div class="card">
+            <div class="card__icon">📏</div>
+            <h3 class="card__title">CSS-Tricks</h3>
+            <p class="card__description">A comprehensive resource for CSS techniques, especially their Flexbox and Grid guides. Bookmarkable references.</p>
+            <a href="https://css-tricks.com/" target="_blank" class="resource-card__link">Visit →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- External Links -->
+      <section class="section" id="links">
+        <div class="section-header reveal">
+          <span class="section-header__label">Keep Learning</span>
+          <h2 class="section-header__title">External <span class="text-gradient">Resources</span></h2>
+        </div>
+
+        <div class="resources__grid reveal">
+          <a href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank" class="card resource-card">
+            <div class="resource-card__emoji">📚</div>
+            <h3 class="card__title">MDN Web Docs</h3>
+            <p class="card__description">The definitive reference for web technologies. Detailed documentation for every HTML tag and CSS property.</p>
+            <span class="resource-card__link">Visit MDN →</span>
+          </a>
+
+          <a href="https://www.w3schools.com/" target="_blank" class="card resource-card">
+            <div class="resource-card__emoji">🏫</div>
+            <h3 class="card__title">W3Schools</h3>
+            <p class="card__description">Beginner-friendly tutorials with "Try it Yourself" editors. Great for quick lookups and practice.</p>
+            <span class="resource-card__link">Visit W3Schools →</span>
+          </a>
+
+          <a href="https://www.freecodecamp.org/" target="_blank" class="card resource-card">
+            <div class="resource-card__emoji">⛺</div>
+            <h3 class="card__title">freeCodeCamp</h3>
+            <p class="card__description">Free, project-based curriculum covering HTML, CSS, JavaScript, and beyond. Earn certificates as you learn.</p>
+            <span class="resource-card__link">Start learning →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Glossary -->
+      <section class="section" id="glossary">
+        <div class="section-header reveal">
+          <span class="section-header__label">Definitions</span>
+          <h2 class="section-header__title"><span class="text-gradient">Glossary</span></h2>
+        </div>
+
+        <div class="glossary-search reveal">
+          <span class="glossary-search__icon">🔍</span>
+          <input type="text" class="glossary-search__input" id="glossary-search" placeholder="Search terms..." aria-label="Search glossary">
+        </div>
+
+        <div class="glossary__list reveal" id="glossary-list">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+      <!-- Feedback Form -->
+      <section class="section" id="feedback">
+        <div class="feedback-form reveal">
+          <h2 class="feedback-form__title">💬 Share Your Feedback</h2>
+          <p class="feedback-form__desc" style="color: var(--clr-text-secondary); font-size: var(--fs-sm);">Help us improve! Tell us what you liked or what we can do better.</p>
+
+          <form id="feedback-form" onsubmit="handleFeedback(event)">
+            <div class="form-group">
+              <label class="form-label" for="feedback-name">Name (optional)</label>
+              <input type="text" class="form-input" id="feedback-name" placeholder="Your name">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="feedback-email">Email (optional)</label>
+              <input type="email" class="form-input" id="feedback-email" placeholder="you@example.com">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Rating</label>
+              <div class="star-rating" id="star-rating">
+                <span class="star-rating__star" data-rating="1">★</span>
+                <span class="star-rating__star" data-rating="2">★</span>
+                <span class="star-rating__star" data-rating="3">★</span>
+                <span class="star-rating__star" data-rating="4">★</span>
+                <span class="star-rating__star" data-rating="5">★</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="feedback-message">Your Message</label>
+              <textarea class="form-textarea" id="feedback-message" placeholder="What did you think? Any suggestions?" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary" style="width: 100%;">Send Feedback 🚀</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__brand-name">
+            <span class="nav__logo-icon">&lt;/&gt;</span>
+            CodeCraft Academy
+          </div>
+          <p class="footer__brand-desc">Free, beginner-friendly tutorials to help you learn HTML and CSS from scratch.</p>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Learn</h4>
+          <a href="html-tutorials.html" class="footer__link">HTML Tutorials</a>
+          <a href="css-tutorials.html" class="footer__link">CSS Tutorials</a>
+          <a href="playground.html" class="footer__link">Code Playground</a>
+          <a href="quiz.html" class="footer__link">Quizzes</a>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Resources</h4>
+          <a href="#cheatsheet" class="footer__link">Cheat Sheets</a>
+          <a href="#glossary" class="footer__link">Glossary</a>
+          <a href="#tools" class="footer__link">Tools</a>
+          <a href="#links" class="footer__link">External Links</a>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Community</h4>
+          <a href="#feedback" class="footer__link">Give Feedback</a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 CodeCraft Academy. Made for learning.</span>
+        <div class="footer__social">
+          <a href="#" aria-label="GitHub">⌨️</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+          <a href="#" aria-label="YouTube">📺</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/progress.js"></script>
+  <script>
+    /* ===== GLOSSARY ===== */
+    const glossaryTerms = [
+      { term: 'Attribute', def: 'Extra information added to an HTML tag, like href, src, or class. Written as name="value" inside the opening tag.' },
+      { term: 'Block Element', def: 'An element that takes up the full width available and starts on a new line (e.g., <div>, <p>, <h1>).' },
+      { term: 'Box Model', def: 'The CSS concept where every element is a box made up of content, padding, border, and margin.' },
+      { term: 'Cascade', def: 'The process CSS uses to resolve conflicts when multiple rules target the same element. Later rules and more specific selectors win.' },
+      { term: 'Class', def: 'A reusable identifier added to HTML elements (class="name") and selected in CSS with a dot (.name).' },
+      { term: 'CSS', def: 'Cascading Style Sheets — the language used to style and layout HTML content.' },
+      { term: 'DOM', def: 'Document Object Model — the browser\'s internal representation of the HTML page as a tree of objects.' },
+      { term: 'Element', def: 'A complete HTML unit: opening tag + content + closing tag. For example, <p>Hello</p> is a paragraph element.' },
+      { term: 'Flexbox', def: 'A CSS layout mode (display: flex) for arranging items in one dimension — either a row or column.' },
+      { term: 'Grid', def: 'A CSS layout mode (display: grid) for creating two-dimensional layouts with rows AND columns.' },
+      { term: 'HTML', def: 'HyperText Markup Language — the standard language for structuring content on the web.' },
+      { term: 'ID', def: 'A unique identifier for a single element (id="name"), selected in CSS with a hash (#name). Each ID should only be used once per page.' },
+      { term: 'Inline Element', def: 'An element that only takes up as much width as needed and doesn\'t start a new line (e.g., <span>, <a>, <strong>).' },
+      { term: 'Margin', def: 'The space outside an element\'s border — creates distance between elements.' },
+      { term: 'Media Query', def: 'A CSS technique (@media) to apply styles based on screen size, orientation, or other conditions. Essential for responsive design.' },
+      { term: 'Padding', def: 'The space inside an element between its content and its border.' },
+      { term: 'Property', def: 'A CSS characteristic you want to change, like color, font-size, or margin.' },
+      { term: 'Responsive Design', def: 'Designing websites that adapt and look good on all screen sizes — from phones to desktops.' },
+      { term: 'Selector', def: 'The part of a CSS rule that targets which HTML elements to style (e.g., p, .class, #id).' },
+      { term: 'Semantic HTML', def: 'Using HTML elements that describe their meaning (like <nav>, <main>, <article>) instead of generic <div> elements.' },
+      { term: 'Specificity', def: 'The CSS rule that determines which styles win when multiple selectors target the same element. ID > Class > Element.' },
+      { term: 'Tag', def: 'The markup code that defines an HTML element, like <p> (opening) or </p> (closing).' },
+      { term: 'Value', def: 'The setting applied to a CSS property, like blue for color or 16px for font-size.' },
+      { term: 'Viewport', def: 'The visible area of the browser window. Used in responsive design with the <meta name="viewport"> tag.' }
+    ];
+
+    function renderGlossary(filter = '') {
+      const list = document.getElementById('glossary-list');
+      const filtered = glossaryTerms.filter(t =>
+        t.term.toLowerCase().includes(filter.toLowerCase()) ||
+        t.def.toLowerCase().includes(filter.toLowerCase())
+      );
+
+      list.innerHTML = filtered.map(t => `
+        <div class="glossary__item">
+          <div class="glossary__term">${t.term}</div>
+          <p class="glossary__definition">${t.def}</p>
+        </div>
+      `).join('');
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<p style="text-align:center; color: var(--clr-text-muted); padding: var(--sp-8);">No matching terms found.</p>';
+      }
+    }
+
+    // Search
+    document.getElementById('glossary-search').addEventListener('input', (e) => {
+      renderGlossary(e.target.value);
+    });
+
+    // Initial render
+    renderGlossary();
+
+    /* ===== STAR RATING ===== */
+    let selectedRating = 0;
+    document.querySelectorAll('.star-rating__star').forEach(star => {
+      star.addEventListener('click', () => {
+        selectedRating = parseInt(star.dataset.rating);
+        document.querySelectorAll('.star-rating__star').forEach((s, i) => {
+          s.classList.toggle('active', i < selectedRating);
+        });
+      });
+
+      star.addEventListener('mouseenter', () => {
+        const rating = parseInt(star.dataset.rating);
+        document.querySelectorAll('.star-rating__star').forEach((s, i) => {
+          s.style.color = i < rating ? 'var(--clr-warning)' : '';
+        });
+      });
+    });
+
+    document.querySelector('.star-rating').addEventListener('mouseleave', () => {
+      document.querySelectorAll('.star-rating__star').forEach((s, i) => {
+        s.style.color = '';
+      });
+    });
+
+    /* ===== FEEDBACK FORM ===== */
+    function handleFeedback(e) {
+      e.preventDefault();
+      const name = document.getElementById('feedback-name').value;
+      const message = document.getElementById('feedback-message').value;
+
+      // Store locally for demo
+      const feedbacks = JSON.parse(localStorage.getItem('codecraft-feedback') || '[]');
+      feedbacks.push({
+        name: name || 'Anonymous',
+        rating: selectedRating,
+        message,
+        date: new Date().toISOString()
+      });
+      localStorage.setItem('codecraft-feedback', JSON.stringify(feedbacks));
+
+      // Reset form
+      e.target.reset();
+      selectedRating = 0;
+      document.querySelectorAll('.star-rating__star').forEach(s => s.classList.remove('active'));
+
+      showToast('💬', 'Feedback Sent!', 'Thank you for helping us improve!');
+    }
+
+    window.handleFeedback = handleFeedback;
+  </script>
+</body>
+</html>

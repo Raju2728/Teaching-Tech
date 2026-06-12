@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeCraft Academy — Learn HTML & CSS from Scratch</title>
+  <meta name="description" content="Learn HTML and CSS from scratch with interactive tutorials, a live code playground, quizzes, and more. Free and beginner-friendly.">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <!-- Background Decorations -->
+  <div class="bg-glow"></div>
+  <div class="bg-orb bg-orb--purple"></div>
+  <div class="bg-orb bg-orb--teal"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-icon">&lt;/&gt;</span>
+        CodeCraft
+      </a>
+
+      <div class="nav__links" id="nav-links">
+        <a href="index.html" class="nav__link active">Home</a>
+        <a href="html-tutorials.html" class="nav__link">HTML</a>
+        <a href="css-tutorials.html" class="nav__link">CSS</a>
+        <a href="playground.html" class="nav__link">Playground</a>
+        <a href="quiz.html" class="nav__link">Quiz</a>
+        <a href="resources.html" class="nav__link">Resources</a>
+      </div>
+
+      <div class="nav__actions">
+        <div class="nav__xp-badge">
+          <span class="xp-icon">⚡</span>
+          <span id="nav-xp">0 XP</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="nav__mobile-toggle" id="mobile-nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero__content">
+        <div class="hero__badge">
+          🚀 100% Free · Beginner Friendly
+        </div>
+
+        <h1 class="hero__title">
+          Learn <span class="text-gradient">HTML & CSS</span> from Scratch
+        </h1>
+
+        <p class="hero__subtitle">
+          Start your web development journey with interactive lessons, a live code playground, and fun quizzes. No prior experience needed — just curiosity!
+        </p>
+
+        <div class="hero__ctas">
+          <a href="html-tutorials.html" class="btn btn--primary btn--lg">
+            Start Learning →
+          </a>
+          <a href="playground.html" class="btn btn--secondary btn--lg">
+            🧪 Try Playground
+          </a>
+        </div>
+
+        <div class="hero__stats">
+          <div>
+            <span class="hero__stat-value">16</span>
+            <span class="hero__stat-label">Lessons</span>
+          </div>
+          <div>
+            <span class="hero__stat-value">30+</span>
+            <span class="hero__stat-label">Quiz Questions</span>
+          </div>
+          <div>
+            <span class="hero__stat-value">4</span>
+            <span class="hero__stat-label">Code Templates</span>
+          </div>
+          <div>
+            <span class="hero__stat-value">∞</span>
+            <span class="hero__stat-label">Fun</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Code Window -->
+      <div class="hero__code-float">
+        <div class="hero__code-window">
+          <div class="hero__code-titlebar">
+            <span class="code-block__dot code-block__dot--red"></span>
+            <span class="code-block__dot code-block__dot--yellow"></span>
+            <span class="code-block__dot code-block__dot--green"></span>
+          </div>
+          <div class="hero__code-body">
+            <code>
+              <span class="code-comment">&lt;!-- My first webpage --&gt;</span><br>
+              <span class="code-tag">&lt;h1&gt;</span>Hello, World!<span class="code-tag">&lt;/h1&gt;</span><br>
+              <span class="code-tag">&lt;p&gt;</span>I'm learning to code!<span class="code-tag">&lt;/p&gt;</span><br><br>
+              <span class="code-tag">&lt;style&gt;</span><br>
+              &nbsp;&nbsp;<span class="code-sel">h1</span> {<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-prop">color</span>: <span class="code-value">#7c3aed</span>;<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-prop">font-size</span>: <span class="code-number">3rem</span>;<br>
+              &nbsp;&nbsp;}<br>
+              <span class="code-tag">&lt;/style&gt;</span>
+            </code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tip of the Day -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="tip-banner reveal">
+        <div class="tip-banner__icon">💡</div>
+        <div>
+          <div class="tip-banner__label">Tip of the Day</div>
+          <p class="tip-banner__text" id="tip-text">Loading tip...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Learn Section -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__label">Why Learn With Us?</span>
+        <h2 class="section-header__title">Everything You Need to <span class="text-gradient">Build Websites</span></h2>
+        <p class="section-header__desc">From your first HTML tag to beautiful CSS layouts — we've got you covered with hands-on, interactive learning.</p>
+      </div>
+
+      <div class="features__grid">
+        <div class="card reveal reveal-delay-1">
+          <div class="card__icon">📖</div>
+          <h3 class="card__title">Step-by-Step Lessons</h3>
+          <p class="card__description">16 carefully crafted tutorials that take you from zero to confident. Each lesson builds on the last with clear examples and friendly explanations.</p>
+        </div>
+
+        <div class="card reveal reveal-delay-2">
+          <div class="card__icon">🧪</div>
+          <h3 class="card__title">Live Code Playground</h3>
+          <p class="card__description">Write real HTML and CSS code and see results instantly. Experiment freely with our built-in editor — no setup required!</p>
+        </div>
+
+        <div class="card reveal reveal-delay-3">
+          <div class="card__icon">🏆</div>
+          <h3 class="card__title">Quizzes & Achievements</h3>
+          <p class="card__description">Test your knowledge with interactive quizzes, earn XP, unlock badges, and track your progress through the entire curriculum.</p>
+        </div>
+
+        <div class="card reveal reveal-delay-1">
+          <div class="card__icon">🎨</div>
+          <h3 class="card__title">Visual Learning</h3>
+          <p class="card__description">See CSS properties in action with before/after examples. Learn by seeing, not just reading — every concept comes with visual demonstrations.</p>
+        </div>
+
+        <div class="card reveal reveal-delay-2">
+          <div class="card__icon">📱</div>
+          <h3 class="card__title">Responsive Design</h3>
+          <p class="card__description">Learn how to make websites that look great on any device. From Flexbox to Grid, master the layout tools that power modern web design.</p>
+        </div>
+
+        <div class="card reveal reveal-delay-3">
+          <div class="card__icon">🆓</div>
+          <h3 class="card__title">100% Free</h3>
+          <p class="card__description">No hidden fees, no paywalls, no email required. Just open your browser and start learning. Education should be accessible to everyone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Learning Roadmap -->
+  <section class="section" id="roadmap">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__label">Your Journey</span>
+        <h2 class="section-header__title">The Learning <span class="text-gradient">Roadmap</span></h2>
+        <p class="section-header__desc">Follow this path from beginner to confident web developer.</p>
+      </div>
+
+      <div class="roadmap__timeline" style="max-width: 600px; margin: 0 auto;">
+        <div class="roadmap__step reveal">
+          <div class="roadmap__dot"></div>
+          <span class="badge badge--html" style="margin-bottom: 8px;">Phase 1</span>
+          <h4 class="roadmap__step-title">HTML Foundations</h4>
+          <p class="roadmap__step-desc">Learn document structure, text formatting, links, images, lists, tables, and forms. You'll build the skeleton of any webpage.</p>
+        </div>
+
+        <div class="roadmap__step reveal">
+          <div class="roadmap__dot"></div>
+          <span class="badge badge--css" style="margin-bottom: 8px;">Phase 2</span>
+          <h4 class="roadmap__step-title">CSS Styling</h4>
+          <p class="roadmap__step-desc">Add colors, fonts, spacing, and layouts. Master the box model, Flexbox, Grid, and animations to make pages beautiful.</p>
+        </div>
+
+        <div class="roadmap__step reveal">
+          <div class="roadmap__dot"></div>
+          <span class="badge badge--new" style="margin-bottom: 8px;">Phase 3</span>
+          <h4 class="roadmap__step-title">Practice & Build</h4>
+          <p class="roadmap__step-desc">Use the playground to experiment. Take quizzes to test your knowledge. Build real projects with the skills you've learned.</p>
+        </div>
+
+        <div class="roadmap__step reveal">
+          <div class="roadmap__dot"></div>
+          <span class="badge badge--level" style="margin-bottom: 8px;">Phase 4</span>
+          <h4 class="roadmap__step-title">Level Up</h4>
+          <p class="roadmap__step-desc">Explore semantic HTML, responsive design, CSS variables, and accessibility. You're now ready for JavaScript and beyond!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-header__label">Student Stories</span>
+        <h2 class="section-header__title">Loved by <span class="text-gradient">Learners</span></h2>
+      </div>
+
+      <div class="testimonials__grid">
+        <div class="card testimonial reveal reveal-delay-1">
+          <div class="testimonial__stars">★★★★★</div>
+          <p class="testimonial__text">"I had zero coding experience and was terrified to start. The step-by-step approach and playground made it so easy. I built my first website in a weekend!"</p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar">AS</div>
+            <div>
+              <div class="testimonial__name">Aisha S.</div>
+              <div class="testimonial__role">University Student</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card testimonial reveal reveal-delay-2">
+          <div class="testimonial__stars">★★★★★</div>
+          <p class="testimonial__text">"The quizzes are surprisingly addictive! I love how it explains the correct answer even when I get it right. The XP system keeps me motivated to keep going."</p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar">MJ</div>
+            <div>
+              <div class="testimonial__name">Marcus J.</div>
+              <div class="testimonial__role">Career Changer</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card testimonial reveal reveal-delay-3">
+          <div class="testimonial__stars">★★★★★</div>
+          <p class="testimonial__text">"Finally, a tutorial site that doesn't feel overwhelming! The design is gorgeous and the explanations use everyday language instead of confusing jargon."</p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar">LP</div>
+            <div>
+              <div class="testimonial__name">Lena P.</div>
+              <div class="testimonial__role">High School Teacher</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section" id="cta">
+    <div class="container" style="text-align: center;">
+      <div class="reveal">
+        <h2 style="font-size: var(--fs-3xl); margin-bottom: var(--sp-4);">Ready to Start <span class="text-gradient">Building?</span></h2>
+        <p style="font-size: var(--fs-md); color: var(--clr-text-secondary); margin-bottom: var(--sp-8); max-width: 500px; margin-left: auto; margin-right: auto;">
+          Your journey into web development starts with a single tag. No sign-up needed — just click and learn.
+        </p>
+        <div style="display: flex; gap: var(--sp-4); justify-content: center; flex-wrap: wrap;">
+          <a href="html-tutorials.html" class="btn btn--primary btn--lg">Start with HTML →</a>
+          <a href="css-tutorials.html" class="btn btn--secondary btn--lg">Jump to CSS 🎨</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="footer__brand-name">
+            <span class="nav__logo-icon">&lt;/&gt;</span>
+            CodeCraft Academy
+          </div>
+          <p class="footer__brand-desc">
+            Free, beginner-friendly tutorials to help you learn HTML and CSS from scratch. Built with ❤️ for learners everywhere.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Learn</h4>
+          <a href="html-tutorials.html" class="footer__link">HTML Tutorials</a>
+          <a href="css-tutorials.html" class="footer__link">CSS Tutorials</a>
+          <a href="playground.html" class="footer__link">Code Playground</a>
+          <a href="quiz.html" class="footer__link">Quizzes</a>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Resources</h4>
+          <a href="resources.html" class="footer__link">Cheat Sheets</a>
+          <a href="resources.html#glossary" class="footer__link">Glossary</a>
+          <a href="resources.html#tools" class="footer__link">Recommended Tools</a>
+          <a href="resources.html#links" class="footer__link">External Links</a>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Community</h4>
+          <a href="resources.html#feedback" class="footer__link">Give Feedback</a>
+          <a href="#" class="footer__link">Share</a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <span>© 2026 CodeCraft Academy. Made for learning.</span>
+        <div class="footer__social">
+          <a href="#" aria-label="GitHub">⌨️</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+          <a href="#" aria-label="YouTube">📺</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/progress.js"></script>
+</body>
+</html>

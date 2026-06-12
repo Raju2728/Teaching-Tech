@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Tutorials — CodeCraft Academy</title>
+  <meta name="description" content="Learn HTML from scratch with 8 interactive lessons covering tags, text, links, images, lists, tables, and forms.">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-icon">&lt;/&gt;</span>
+        CodeCraft
+      </a>
+      <div class="nav__links" id="nav-links">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="html-tutorials.html" class="nav__link active">HTML</a>
+        <a href="css-tutorials.html" class="nav__link">CSS</a>
+        <a href="playground.html" class="nav__link">Playground</a>
+        <a href="quiz.html" class="nav__link">Quiz</a>
+        <a href="resources.html" class="nav__link">Resources</a>
+      </div>
+      <div class="nav__actions">
+        <div class="nav__xp-badge">
+          <span class="xp-icon">⚡</span>
+          <span id="nav-xp">0 XP</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="nav__mobile-toggle" id="mobile-nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Tutorial Layout -->
+  <div class="tutorials-layout container">
+    <!-- Sidebar -->
+    <aside class="tutorials-sidebar">
+      <div class="sidebar-progress">
+        <div class="sidebar-progress__label">
+          <span>HTML Progress</span>
+          <span id="html-progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-bar__fill" id="html-progress-bar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button class="sidebar-nav__item active" data-lesson="html-1">
+          <span class="sidebar-nav__check" id="check-html-1"></span>
+          1. What is HTML?
+        </button>
+        <button class="sidebar-nav__item" data-lesson="html-2">
+          <span class="sidebar-nav__check" id="check-html-2"></span>
+          2. Text & Headings
+        </button>
+        <button class="sidebar-nav__item" data-lesson="html-3">
+          <span class="sidebar-nav__check" id="check-html-3"></span>
+          3. Text Formatting
+        </button>
+        <button class="sidebar-nav__item" data-lesson="html-4">
+          <span class="sidebar-nav__check" id="check-html-4"></span>
+          4. Links & Navigation
+        </button>
+        <button class="sidebar-nav__item" data-lesson="html-5">
+          <span class="sidebar-nav__check" id="check-html-5"></span>
+          5. Images & Media
+        </button>
+        <button class="sidebar-nav__item" data-lesson="html-6">
+          <span class="sidebar-nav__check" id="check-html-6"></span>
+          6. Lists
+        </button>
+        <button class="sidebar-nav__item" data-lesson="html-7">
+          <span class="sidebar-nav__check" id="check-html-7"></span>
+          7. Tables
+        </button>
+        <button class="sidebar-nav__item" data-lesson="html-8">
+          <span class="sidebar-nav__check" id="check-html-8"></span>
+          8. Forms & Input
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="tutorial-content" id="tutorial-content">
+      <!-- Lesson content will be loaded here -->
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <span>© 2026 CodeCraft Academy. Made for learning.</span>
+        <div class="footer__social">
+          <a href="#" aria-label="GitHub">⌨️</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/progress.js"></script>
+  <script>
+    /* ===== HTML LESSONS DATA ===== */
+    const HTML_LESSONS = {
+      'html-1': {
+        title: 'What is HTML?',
+        time: '8 min read',
+        content: `
+          <div class="tutorial-content__header">
+            <div class="tutorial-content__meta">
+              <span class="badge badge--html">HTML</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">📖 Lesson 1 · 8 min read</span>
+            </div>
+            <h1>What is HTML?</h1>
+          </div>
+
+          <p>Welcome to your very first lesson! 🎉 <strong>HTML</strong> stands for <strong>HyperText Markup Language</strong>. It's the standard language used to create the structure and content of every webpage you've ever visited.</p>
+
+          <p>Think of HTML as the <em>skeleton</em> of a website. Just like bones give your body structure, HTML gives a webpage its structure — defining headings, paragraphs, images, links, and more.</p>
+
+          <h2>How Does the Web Work?</h2>
+          <p>When you visit a website, your browser (Chrome, Firefox, Edge, etc.) does three things:</p>
+          <ol>
+            <li><strong>Requests</strong> the page files from a server</li>
+            <li><strong>Receives</strong> HTML, CSS, and JavaScript files</li>
+            <li><strong>Renders</strong> them into the visual page you see</li>
+          </ol>
+          <p>HTML tells the browser <em>what</em> content to show. CSS tells it <em>how</em> to style that content. JavaScript makes it <em>interactive</em>.</p>
+
+          <h2>Your First HTML Document</h2>
+          <p>Every HTML page follows a basic structure. Here's the simplest possible webpage:</p>
+
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;!DOCTYPE html&gt;</span>
+<span class="code-tag">&lt;html</span> <span class="code-attr">lang</span>=<span class="code-value">"en"</span><span class="code-tag">&gt;</span>
+<span class="code-tag">&lt;head&gt;</span>
+  <span class="code-tag">&lt;meta</span> <span class="code-attr">charset</span>=<span class="code-value">"UTF-8"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;title&gt;</span>My First Page<span class="code-tag">&lt;/title&gt;</span>
+<span class="code-tag">&lt;/head&gt;</span>
+<span class="code-tag">&lt;body&gt;</span>
+  <span class="code-tag">&lt;h1&gt;</span>Hello, World!<span class="code-tag">&lt;/h1&gt;</span>
+  <span class="code-tag">&lt;p&gt;</span>Welcome to my website.<span class="code-tag">&lt;/p&gt;</span>
+<span class="code-tag">&lt;/body&gt;</span>
+<span class="code-tag">&lt;/html&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <p>Let's break down each part:</p>
+
+          <h3><code>&lt;!DOCTYPE html&gt;</code></h3>
+          <p>This tells the browser "Hey, this is an HTML5 document!" It must be the very first line. Don't worry about memorizing this — just know it's always there.</p>
+
+          <h3><code>&lt;html&gt;</code></h3>
+          <p>The root element that wraps <em>everything</em> on the page. The <code>lang="en"</code> attribute tells browsers and screen readers the page is in English.</p>
+
+          <h3><code>&lt;head&gt;</code></h3>
+          <p>Contains <em>metadata</em> — information about the page that isn't displayed directly. Things like the page title, character encoding, and links to stylesheets live here.</p>
+
+          <h3><code>&lt;body&gt;</code></h3>
+          <p>Everything the user actually <em>sees</em> goes inside the body: text, images, buttons, videos — all visible content.</p>
+
+          <div class="callout callout--tip">
+            <span class="callout__icon">💡</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Concept: Tags & Elements</div>
+              <p class="callout__text">HTML uses <strong>tags</strong> to mark up content. Most tags come in pairs: an opening tag <code>&lt;p&gt;</code> and a closing tag <code>&lt;/p&gt;</code>. The tag plus its content is called an <strong>element</strong>.</p>
+            </div>
+          </div>
+
+          <h2>HTML Tags vs Elements vs Attributes</h2>
+          <p>These three terms are used constantly, so let's make them crystal clear:</p>
+          <ul>
+            <li><strong>Tag</strong>: The markup itself, like <code>&lt;p&gt;</code> or <code>&lt;/p&gt;</code></li>
+            <li><strong>Element</strong>: The complete package — opening tag + content + closing tag</li>
+            <li><strong>Attribute</strong>: Extra information added to a tag, like <code>lang="en"</code></li>
+          </ul>
+
+          <div class="callout callout--success">
+            <span class="callout__icon">🎯</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Takeaways</div>
+              <p class="callout__text">HTML is the structure of every webpage. A basic HTML document has <code>&lt;!DOCTYPE&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, and <code>&lt;body&gt;</code>. Tags come in pairs, and attributes add extra info to tags.</p>
+            </div>
+          </div>
+        `
+      },
+
+      'html-2': {
+        title: 'Text & Headings',
+        time: '7 min read',
+        content: `
+          <div class="tutorial-content__header">
+            <div class="tutorial-content__meta">
+              <span class="badge badge--html">HTML</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">📖 Lesson 2 · 7 min read</span>
+            </div>
+            <h1>Text & Headings</h1>
+          </div>
+
+          <p>Text is the backbone of the web. In this lesson, you'll learn how to structure text with headings, paragraphs, and line breaks.</p>
+
+          <h2>Headings: <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code></h2>
+          <p>HTML has <strong>six levels</strong> of headings. Think of them like a book's table of contents:</p>
+
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;h1&gt;</span>Main Title (Largest)<span class="code-tag">&lt;/h1&gt;</span>
+<span class="code-tag">&lt;h2&gt;</span>Section Heading<span class="code-tag">&lt;/h2&gt;</span>
+<span class="code-tag">&lt;h3&gt;</span>Subsection<span class="code-tag">&lt;/h3&gt;</span>
+<span class="code-tag">&lt;h4&gt;</span>Sub-subsection<span class="code-tag">&lt;/h4&gt;</span>
+<span class="code-tag">&lt;h5&gt;</span>Minor Heading<span class="code-tag">&lt;/h5&gt;</span>
+<span class="code-tag">&lt;h6&gt;</span>Smallest Heading<span class="code-tag">&lt;/h6&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <div class="callout callout--warning">
+            <span class="callout__icon">⚠️</span>
+            <div class="callout__content">
+              <div class="callout__title">Best Practice</div>
+              <p class="callout__text">Only use <strong>one <code>&lt;h1&gt;</code></strong> per page — it's the main title. Don't skip heading levels (e.g., don't jump from <code>&lt;h2&gt;</code> to <code>&lt;h4&gt;</code>). This helps with accessibility and SEO.</p>
+            </div>
+          </div>
+
+          <h2>Paragraphs: <code>&lt;p&gt;</code></h2>
+          <p>The <code>&lt;p&gt;</code> tag defines a paragraph. Browsers automatically add some space (margin) before and after each paragraph.</p>
+
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;p&gt;</span>This is a paragraph. It can contain
+as much text as you'd like.<span class="code-tag">&lt;/p&gt;</span>
+
+<span class="code-tag">&lt;p&gt;</span>This is a second paragraph. Notice
+the browser adds spacing between them
+automatically.<span class="code-tag">&lt;/p&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <h2>Line Breaks & Horizontal Rules</h2>
+          <p><code>&lt;br&gt;</code> inserts a line break. <code>&lt;hr&gt;</code> creates a horizontal line. Both are <strong>self-closing</strong> — they don't need a closing tag.</p>
+
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;p&gt;</span>Line one<span class="code-tag">&lt;br&gt;</span>Line two (same paragraph)<span class="code-tag">&lt;/p&gt;</span>
+
+<span class="code-tag">&lt;hr&gt;</span> <span class="code-comment">&lt;!-- draws a horizontal line --&gt;</span>
+
+<span class="code-tag">&lt;p&gt;</span>A new section below the line.<span class="code-tag">&lt;/p&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <div class="callout callout--success">
+            <span class="callout__icon">🎯</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Takeaways</div>
+              <p class="callout__text">Use <code>&lt;h1&gt;</code>–<code>&lt;h6&gt;</code> for headings (one <code>&lt;h1&gt;</code> per page). Use <code>&lt;p&gt;</code> for paragraphs. <code>&lt;br&gt;</code> adds line breaks and <code>&lt;hr&gt;</code> adds horizontal rules.</p>
+            </div>
+          </div>
+        `
+      },
+
+      'html-3': {
+        title: 'Text Formatting',
+        time: '6 min read',
+        content: `
+          <div class="tutorial-content__header">
+            <div class="tutorial-content__meta">
+              <span class="badge badge--html">HTML</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">📖 Lesson 3 · 6 min read</span>
+            </div>
+            <h1>Text Formatting</h1>
+          </div>
+
+          <p>HTML provides several tags to give text <em>meaning</em> and emphasis. These aren't just about looks — they convey <strong>semantic meaning</strong> to browsers and screen readers.</p>
+
+          <h2>Bold & Italic</h2>
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;strong&gt;</span>This is important text<span class="code-tag">&lt;/strong&gt;</span>  <span class="code-comment">&lt;!-- bold + semantic --&gt;</span>
+<span class="code-tag">&lt;em&gt;</span>This is emphasized text<span class="code-tag">&lt;/em&gt;</span>        <span class="code-comment">&lt;!-- italic + semantic --&gt;</span>
+<span class="code-tag">&lt;b&gt;</span>Bold (visual only)<span class="code-tag">&lt;/b&gt;</span>             <span class="code-comment">&lt;!-- bold, no meaning --&gt;</span>
+<span class="code-tag">&lt;i&gt;</span>Italic (visual only)<span class="code-tag">&lt;/i&gt;</span>           <span class="code-comment">&lt;!-- italic, no meaning --&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <div class="callout callout--tip">
+            <span class="callout__icon">💡</span>
+            <div class="callout__content">
+              <div class="callout__title">Semantic vs Visual</div>
+              <p class="callout__text">Prefer <code>&lt;strong&gt;</code> over <code>&lt;b&gt;</code> and <code>&lt;em&gt;</code> over <code>&lt;i&gt;</code>. Screen readers will announce "strong" text with more emphasis, helping visually impaired users understand importance.</p>
+            </div>
+          </div>
+
+          <h2>More Formatting Tags</h2>
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;mark&gt;</span>Highlighted text<span class="code-tag">&lt;/mark&gt;</span>
+<span class="code-tag">&lt;small&gt;</span>Smaller text<span class="code-tag">&lt;/small&gt;</span>
+<span class="code-tag">&lt;del&gt;</span>Deleted (strikethrough)<span class="code-tag">&lt;/del&gt;</span>
+<span class="code-tag">&lt;ins&gt;</span>Inserted (underline)<span class="code-tag">&lt;/ins&gt;</span>
+<span class="code-tag">&lt;sub&gt;</span>Subscript<span class="code-tag">&lt;/sub&gt;</span> (like H<span class="code-tag">&lt;sub&gt;</span>2<span class="code-tag">&lt;/sub&gt;</span>O)
+<span class="code-tag">&lt;sup&gt;</span>Superscript<span class="code-tag">&lt;/sup&gt;</span> (like x<span class="code-tag">&lt;sup&gt;</span>2<span class="code-tag">&lt;/sup&gt;</span>)</code></pre>
+            </div>
+          </div>
+
+          <div class="callout callout--success">
+            <span class="callout__icon">🎯</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Takeaways</div>
+              <p class="callout__text">Use <code>&lt;strong&gt;</code> for important text and <code>&lt;em&gt;</code> for emphasis. <code>&lt;mark&gt;</code> highlights, <code>&lt;small&gt;</code> reduces size, and <code>&lt;sub&gt;</code>/<code>&lt;sup&gt;</code> handle subscript and superscript.</p>
+            </div>
+          </div>
+        `
+      },
+
+      'html-4': {
+        title: 'Links & Navigation',
+        time: '7 min read',
+        content: `
+          <div class="tutorial-content__header">
+            <div class="tutorial-content__meta">
+              <span class="badge badge--html">HTML</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">📖 Lesson 4 · 7 min read</span>
+            </div>
+            <h1>Links & Navigation</h1>
+          </div>
+
+          <p>Links are what make the web a <em>web</em>! The <code>&lt;a&gt;</code> (anchor) tag creates clickable links that connect pages together.</p>
+
+          <h2>Creating Links</h2>
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-comment">&lt;!-- External link --&gt;</span>
+<span class="code-tag">&lt;a</span> <span class="code-attr">href</span>=<span class="code-value">"https://google.com"</span><span class="code-tag">&gt;</span>Visit Google<span class="code-tag">&lt;/a&gt;</span>
+
+<span class="code-comment">&lt;!-- Open in new tab --&gt;</span>
+<span class="code-tag">&lt;a</span> <span class="code-attr">href</span>=<span class="code-value">"https://google.com"</span> <span class="code-attr">target</span>=<span class="code-value">"_blank"</span><span class="code-tag">&gt;</span>Open in New Tab<span class="code-tag">&lt;/a&gt;</span>
+
+<span class="code-comment">&lt;!-- Link to another page on your site --&gt;</span>
+<span class="code-tag">&lt;a</span> <span class="code-attr">href</span>=<span class="code-value">"about.html"</span><span class="code-tag">&gt;</span>About Us<span class="code-tag">&lt;/a&gt;</span>
+
+<span class="code-comment">&lt;!-- Link to a section on the same page --&gt;</span>
+<span class="code-tag">&lt;a</span> <span class="code-attr">href</span>=<span class="code-value">"#contact"</span><span class="code-tag">&gt;</span>Jump to Contact<span class="code-tag">&lt;/a&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <h2>Key Attributes</h2>
+          <ul>
+            <li><code>href</code> — The URL the link points to (required)</li>
+            <li><code>target="_blank"</code> — Opens in a new tab</li>
+            <li><code>title</code> — Tooltip text shown on hover</li>
+          </ul>
+
+          <div class="callout callout--tip">
+            <span class="callout__icon">💡</span>
+            <div class="callout__content">
+              <div class="callout__title">Anchor Links</div>
+              <p class="callout__text">Using <code>href="#id"</code> scrolls to the element with that <code>id</code> on the same page. For example, <code>&lt;a href="#footer"&gt;</code> scrolls to <code>&lt;footer id="footer"&gt;</code>.</p>
+            </div>
+          </div>
+
+          <div class="callout callout--success">
+            <span class="callout__icon">🎯</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Takeaways</div>
+              <p class="callout__text">The <code>&lt;a&gt;</code> tag creates links. Use <code>href</code> for the URL, <code>target="_blank"</code> for new tabs, and <code>#id</code> for same-page navigation.</p>
+            </div>
+          </div>
+        `
+      },
+
+      'html-5': {
+        title: 'Images & Media',
+        time: '7 min read',
+        content: `
+          <div class="tutorial-content__header">
+            <div class="tutorial-content__meta">
+              <span class="badge badge--html">HTML</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">📖 Lesson 5 · 7 min read</span>
+            </div>
+            <h1>Images & Media</h1>
+          </div>
+
+          <p>A picture is worth a thousand words — and HTML makes it easy to add images, videos, and audio to your pages!</p>
+
+          <h2>Images: <code>&lt;img&gt;</code></h2>
+          <p>The <code>&lt;img&gt;</code> tag is a <strong>self-closing</strong> tag (no closing tag needed).</p>
+
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;img</span> <span class="code-attr">src</span>=<span class="code-value">"photo.jpg"</span> <span class="code-attr">alt</span>=<span class="code-value">"A sunset over mountains"</span><span class="code-tag">&gt;</span>
+
+<span class="code-comment">&lt;!-- With width and height --&gt;</span>
+<span class="code-tag">&lt;img</span> <span class="code-attr">src</span>=<span class="code-value">"logo.png"</span> <span class="code-attr">alt</span>=<span class="code-value">"Company logo"</span> <span class="code-attr">width</span>=<span class="code-value">"200"</span> <span class="code-attr">height</span>=<span class="code-value">"100"</span><span class="code-tag">&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <div class="callout callout--warning">
+            <span class="callout__icon">⚠️</span>
+            <div class="callout__content">
+              <div class="callout__title">Always Use alt Text!</div>
+              <p class="callout__text">The <code>alt</code> attribute describes the image for screen readers and shows text if the image fails to load. It's <strong>essential for accessibility</strong>. Describe what the image shows, not the filename.</p>
+            </div>
+          </div>
+
+          <h2>Video & Audio</h2>
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-comment">&lt;!-- Video player --&gt;</span>
+<span class="code-tag">&lt;video</span> <span class="code-attr">src</span>=<span class="code-value">"clip.mp4"</span> <span class="code-attr">controls</span> <span class="code-attr">width</span>=<span class="code-value">"640"</span><span class="code-tag">&gt;</span>
+  Your browser doesn't support video.
+<span class="code-tag">&lt;/video&gt;</span>
+
+<span class="code-comment">&lt;!-- Audio player --&gt;</span>
+<span class="code-tag">&lt;audio</span> <span class="code-attr">src</span>=<span class="code-value">"song.mp3"</span> <span class="code-attr">controls</span><span class="code-tag">&gt;</span>
+  Your browser doesn't support audio.
+<span class="code-tag">&lt;/audio&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <p>The <code>controls</code> attribute adds play/pause buttons. Without it, the media won't have visible controls.</p>
+
+          <div class="callout callout--success">
+            <span class="callout__icon">🎯</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Takeaways</div>
+              <p class="callout__text">Use <code>&lt;img&gt;</code> for images with <code>src</code> and <code>alt</code>. Use <code>&lt;video&gt;</code> and <code>&lt;audio&gt;</code> with <code>controls</code> for media. Always provide alternative text for accessibility.</p>
+            </div>
+          </div>
+        `
+      },
+
+      'html-6': {
+        title: 'Lists',
+        time: '6 min read',
+        content: `
+          <div class="tutorial-content__header">
+            <div class="tutorial-content__meta">
+              <span class="badge badge--html">HTML</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">📖 Lesson 6 · 6 min read</span>
+            </div>
+            <h1>Lists</h1>
+          </div>
+
+          <p>Lists are everywhere on the web — from navigation menus to shopping carts. HTML gives you three types of lists.</p>
+
+          <h2>Unordered Lists (Bullets)</h2>
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;ul&gt;</span>
+  <span class="code-tag">&lt;li&gt;</span>HTML<span class="code-tag">&lt;/li&gt;</span>
+  <span class="code-tag">&lt;li&gt;</span>CSS<span class="code-tag">&lt;/li&gt;</span>
+  <span class="code-tag">&lt;li&gt;</span>JavaScript<span class="code-tag">&lt;/li&gt;</span>
+<span class="code-tag">&lt;/ul&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <h2>Ordered Lists (Numbered)</h2>
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;ol&gt;</span>
+  <span class="code-tag">&lt;li&gt;</span>Write the HTML<span class="code-tag">&lt;/li&gt;</span>
+  <span class="code-tag">&lt;li&gt;</span>Add the CSS<span class="code-tag">&lt;/li&gt;</span>
+  <span class="code-tag">&lt;li&gt;</span>Test in browser<span class="code-tag">&lt;/li&gt;</span>
+<span class="code-tag">&lt;/ol&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <h2>Definition Lists</h2>
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;dl&gt;</span>
+  <span class="code-tag">&lt;dt&gt;</span>HTML<span class="code-tag">&lt;/dt&gt;</span>
+  <span class="code-tag">&lt;dd&gt;</span>The structure of web pages<span class="code-tag">&lt;/dd&gt;</span>
+  <span class="code-tag">&lt;dt&gt;</span>CSS<span class="code-tag">&lt;/dt&gt;</span>
+  <span class="code-tag">&lt;dd&gt;</span>The styling of web pages<span class="code-tag">&lt;/dd&gt;</span>
+<span class="code-tag">&lt;/dl&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <div class="callout callout--tip">
+            <span class="callout__icon">💡</span>
+            <div class="callout__content">
+              <div class="callout__title">Nesting Lists</div>
+              <p class="callout__text">You can nest lists inside each other! Put a <code>&lt;ul&gt;</code> or <code>&lt;ol&gt;</code> inside an <code>&lt;li&gt;</code> element to create sub-lists. This is how multi-level menus are built.</p>
+            </div>
+          </div>
+
+          <div class="callout callout--success">
+            <span class="callout__icon">🎯</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Takeaways</div>
+              <p class="callout__text"><code>&lt;ul&gt;</code> for bullets, <code>&lt;ol&gt;</code> for numbered lists. Each item uses <code>&lt;li&gt;</code>. <code>&lt;dl&gt;</code> with <code>&lt;dt&gt;</code>/<code>&lt;dd&gt;</code> for term-definition pairs.</p>
+            </div>
+          </div>
+        `
+      },
+
+      'html-7': {
+        title: 'Tables',
+        time: '8 min read',
+        content: `
+          <div class="tutorial-content__header">
+            <div class="tutorial-content__meta">
+              <span class="badge badge--html">HTML</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">📖 Lesson 7 · 8 min read</span>
+            </div>
+            <h1>Tables</h1>
+          </div>
+
+          <p>Tables display data in rows and columns — think spreadsheets, schedules, or product comparisons.</p>
+
+          <h2>Basic Table Structure</h2>
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;table&gt;</span>
+  <span class="code-tag">&lt;thead&gt;</span>
+    <span class="code-tag">&lt;tr&gt;</span>
+      <span class="code-tag">&lt;th&gt;</span>Name<span class="code-tag">&lt;/th&gt;</span>
+      <span class="code-tag">&lt;th&gt;</span>Role<span class="code-tag">&lt;/th&gt;</span>
+      <span class="code-tag">&lt;th&gt;</span>Age<span class="code-tag">&lt;/th&gt;</span>
+    <span class="code-tag">&lt;/tr&gt;</span>
+  <span class="code-tag">&lt;/thead&gt;</span>
+  <span class="code-tag">&lt;tbody&gt;</span>
+    <span class="code-tag">&lt;tr&gt;</span>
+      <span class="code-tag">&lt;td&gt;</span>Alice<span class="code-tag">&lt;/td&gt;</span>
+      <span class="code-tag">&lt;td&gt;</span>Developer<span class="code-tag">&lt;/td&gt;</span>
+      <span class="code-tag">&lt;td&gt;</span>28<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;/tr&gt;</span>
+    <span class="code-tag">&lt;tr&gt;</span>
+      <span class="code-tag">&lt;td&gt;</span>Bob<span class="code-tag">&lt;/td&gt;</span>
+      <span class="code-tag">&lt;td&gt;</span>Designer<span class="code-tag">&lt;/td&gt;</span>
+      <span class="code-tag">&lt;td&gt;</span>32<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;/tr&gt;</span>
+  <span class="code-tag">&lt;/tbody&gt;</span>
+<span class="code-tag">&lt;/table&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <h2>Table Elements Explained</h2>
+          <ul>
+            <li><code>&lt;table&gt;</code> — The container for the entire table</li>
+            <li><code>&lt;thead&gt;</code> — Groups header rows</li>
+            <li><code>&lt;tbody&gt;</code> — Groups body rows</li>
+            <li><code>&lt;tr&gt;</code> — Table row</li>
+            <li><code>&lt;th&gt;</code> — Header cell (bold, centered by default)</li>
+            <li><code>&lt;td&gt;</code> — Data cell</li>
+          </ul>
+
+          <div class="callout callout--warning">
+            <span class="callout__icon">⚠️</span>
+            <div class="callout__content">
+              <div class="callout__title">Tables Are for Data Only</div>
+              <p class="callout__text">Never use tables for page layout! In the past, developers used tables to arrange entire pages, but this is bad for accessibility and SEO. Use CSS Flexbox and Grid for layouts instead.</p>
+            </div>
+          </div>
+
+          <div class="callout callout--success">
+            <span class="callout__icon">🎯</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Takeaways</div>
+              <p class="callout__text">Tables use <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code> (rows), <code>&lt;th&gt;</code> (headers), and <code>&lt;td&gt;</code> (data). Use <code>&lt;thead&gt;</code> and <code>&lt;tbody&gt;</code> for semantic grouping. Only use tables for tabular data!</p>
+            </div>
+          </div>
+        `
+      },
+
+      'html-8': {
+        title: 'Forms & Input',
+        time: '10 min read',
+        content: `
+          <div class="tutorial-content__header">
+            <div class="tutorial-content__meta">
+              <span class="badge badge--html">HTML</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">📖 Lesson 8 · 10 min read</span>
+            </div>
+            <h1>Forms & Input</h1>
+          </div>
+
+          <p>Forms let users <strong>interact</strong> with your website — logging in, signing up, searching, submitting feedback, and more. They're one of the most important parts of HTML!</p>
+
+          <h2>Basic Form Structure</h2>
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;form</span> <span class="code-attr">action</span>=<span class="code-value">"/submit"</span> <span class="code-attr">method</span>=<span class="code-value">"POST"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;label</span> <span class="code-attr">for</span>=<span class="code-value">"name"</span><span class="code-tag">&gt;</span>Your Name:<span class="code-tag">&lt;/label&gt;</span>
+  <span class="code-tag">&lt;input</span> <span class="code-attr">type</span>=<span class="code-value">"text"</span> <span class="code-attr">id</span>=<span class="code-value">"name"</span> <span class="code-attr">name</span>=<span class="code-value">"name"</span> <span class="code-attr">required</span><span class="code-tag">&gt;</span>
+
+  <span class="code-tag">&lt;label</span> <span class="code-attr">for</span>=<span class="code-value">"email"</span><span class="code-tag">&gt;</span>Email:<span class="code-tag">&lt;/label&gt;</span>
+  <span class="code-tag">&lt;input</span> <span class="code-attr">type</span>=<span class="code-value">"email"</span> <span class="code-attr">id</span>=<span class="code-value">"email"</span> <span class="code-attr">name</span>=<span class="code-value">"email"</span> <span class="code-attr">required</span><span class="code-tag">&gt;</span>
+
+  <span class="code-tag">&lt;label</span> <span class="code-attr">for</span>=<span class="code-value">"message"</span><span class="code-tag">&gt;</span>Message:<span class="code-tag">&lt;/label&gt;</span>
+  <span class="code-tag">&lt;textarea</span> <span class="code-attr">id</span>=<span class="code-value">"message"</span> <span class="code-attr">name</span>=<span class="code-value">"message"</span><span class="code-tag">&gt;&lt;/textarea&gt;</span>
+
+  <span class="code-tag">&lt;button</span> <span class="code-attr">type</span>=<span class="code-value">"submit"</span><span class="code-tag">&gt;</span>Send<span class="code-tag">&lt;/button&gt;</span>
+<span class="code-tag">&lt;/form&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <h2>Common Input Types</h2>
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;input</span> <span class="code-attr">type</span>=<span class="code-value">"text"</span><span class="code-tag">&gt;</span>        <span class="code-comment">&lt;!-- Single-line text --&gt;</span>
+<span class="code-tag">&lt;input</span> <span class="code-attr">type</span>=<span class="code-value">"email"</span><span class="code-tag">&gt;</span>       <span class="code-comment">&lt;!-- Email with validation --&gt;</span>
+<span class="code-tag">&lt;input</span> <span class="code-attr">type</span>=<span class="code-value">"password"</span><span class="code-tag">&gt;</span>    <span class="code-comment">&lt;!-- Hidden password text --&gt;</span>
+<span class="code-tag">&lt;input</span> <span class="code-attr">type</span>=<span class="code-value">"number"</span><span class="code-tag">&gt;</span>      <span class="code-comment">&lt;!-- Numbers only --&gt;</span>
+<span class="code-tag">&lt;input</span> <span class="code-attr">type</span>=<span class="code-value">"checkbox"</span><span class="code-tag">&gt;</span>    <span class="code-comment">&lt;!-- Check/uncheck --&gt;</span>
+<span class="code-tag">&lt;input</span> <span class="code-attr">type</span>=<span class="code-value">"radio"</span><span class="code-tag">&gt;</span>       <span class="code-comment">&lt;!-- Pick one from a group --&gt;</span>
+<span class="code-tag">&lt;input</span> <span class="code-attr">type</span>=<span class="code-value">"date"</span><span class="code-tag">&gt;</span>        <span class="code-comment">&lt;!-- Date picker --&gt;</span>
+<span class="code-tag">&lt;input</span> <span class="code-attr">type</span>=<span class="code-value">"color"</span><span class="code-tag">&gt;</span>       <span class="code-comment">&lt;!-- Color picker --&gt;</span>
+<span class="code-tag">&lt;input</span> <span class="code-attr">type</span>=<span class="code-value">"range"</span><span class="code-tag">&gt;</span>       <span class="code-comment">&lt;!-- Slider --&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <h2>Dropdowns with <code>&lt;select&gt;</code></h2>
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;label</span> <span class="code-attr">for</span>=<span class="code-value">"lang"</span><span class="code-tag">&gt;</span>Favorite language:<span class="code-tag">&lt;/label&gt;</span>
+<span class="code-tag">&lt;select</span> <span class="code-attr">id</span>=<span class="code-value">"lang"</span> <span class="code-attr">name</span>=<span class="code-value">"lang"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;option</span> <span class="code-attr">value</span>=<span class="code-value">"html"</span><span class="code-tag">&gt;</span>HTML<span class="code-tag">&lt;/option&gt;</span>
+  <span class="code-tag">&lt;option</span> <span class="code-attr">value</span>=<span class="code-value">"css"</span><span class="code-tag">&gt;</span>CSS<span class="code-tag">&lt;/option&gt;</span>
+  <span class="code-tag">&lt;option</span> <span class="code-attr">value</span>=<span class="code-value">"js"</span><span class="code-tag">&gt;</span>JavaScript<span class="code-tag">&lt;/option&gt;</span>
+<span class="code-tag">&lt;/select&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <div class="callout callout--tip">
+            <span class="callout__icon">💡</span>
+            <div class="callout__content">
+              <div class="callout__title">Labels Matter!</div>
+              <p class="callout__text">Always pair <code>&lt;label&gt;</code> with <code>&lt;input&gt;</code> using the <code>for</code> attribute. This makes the label clickable and is essential for accessibility. The <code>for</code> value must match the input's <code>id</code>.</p>
+            </div>
+          </div>
+
+          <div class="callout callout--success">
+            <span class="callout__icon">🎯</span>
+            <div class="callout__content">
+              <div class="callout__title">Key Takeaways</div>
+              <p class="callout__text">Forms use <code>&lt;form&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;textarea&gt;</code>, <code>&lt;select&gt;</code>, and <code>&lt;button&gt;</code>. Always use <code>&lt;label&gt;</code> for accessibility. The <code>type</code> attribute controls input behavior.</p>
+            </div>
+          </div>
+
+          <div class="callout callout--info" style="margin-top: var(--sp-8);">
+            <span class="callout__icon">🎉</span>
+            <div class="callout__content">
+              <div class="callout__title">Congratulations!</div>
+              <p class="callout__text">You've completed all 8 HTML lessons! You now know the fundamental building blocks of every webpage. Ready to make them beautiful? <a href="css-tutorials.html">Start the CSS tutorials →</a></p>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    /* ===== TUTORIAL NAVIGATION ===== */
+    const lessonKeys = Object.keys(HTML_LESSONS);
+    let currentLesson = 'html-1';
+
+    function loadLesson(lessonId) {
+      const lesson = HTML_LESSONS[lessonId];
+      if (!lesson) return;
+
+      currentLesson = lessonId;
+      const contentEl = document.getElementById('tutorial-content');
+
+      // Build lesson navigation
+      const currentIdx = lessonKeys.indexOf(lessonId);
+      const prevLesson = currentIdx > 0 ? lessonKeys[currentIdx - 1] : null;
+      const nextLesson = currentIdx < lessonKeys.length - 1 ? lessonKeys[currentIdx + 1] : null;
+
+      let navHTML = '<div class="lesson-nav">';
+      if (prevLesson) {
+        navHTML += `<a href="#" class="lesson-nav__btn" onclick="loadLesson('${prevLesson}'); return false;">
+          <div>
+            <span class="lesson-nav__direction">← Previous</span>
+            <span class="lesson-nav__title">${HTML_LESSONS[prevLesson].title}</span>
+          </div>
+        </a>`;
+      } else {
+        navHTML += '<div></div>';
+      }
+      if (nextLesson) {
+        navHTML += `<a href="#" class="lesson-nav__btn" onclick="loadLesson('${nextLesson}'); return false;" style="text-align: right;">
+          <div>
+            <span class="lesson-nav__direction">Next →</span>
+            <span class="lesson-nav__title">${HTML_LESSONS[nextLesson].title}</span>
+          </div>
+        </a>`;
+      }
+      navHTML += '</div>';
+
+      // Mark as complete button
+      const isCompleted = ProgressManager.isLessonCompleted(lessonId);
+      const completeBtn = isCompleted
+        ? '<div style="text-align:center; margin-top: var(--sp-6);"><span class="badge badge--new" style="font-size: var(--fs-sm); padding: var(--sp-2) var(--sp-5);">✓ Completed</span></div>'
+        : `<div style="text-align:center; margin-top: var(--sp-6);"><button class="btn btn--primary" onclick="markComplete('${lessonId}')">✓ Mark as Complete</button></div>`;
+
+      // Was this helpful
+      const helpfulHTML = `
+        <div class="helpful">
+          <p class="helpful__label">Was this lesson helpful?</p>
+          <button class="helpful__btn" onclick="this.classList.add('voted'); showToast('👍', 'Thanks!', 'Glad you found it helpful')">👍</button>
+          <button class="helpful__btn" onclick="this.classList.add('voted'); showToast('📝', 'Thanks!', 'We\\'ll work on improving this')">👎</button>
+        </div>
+      `;
+
+      contentEl.innerHTML = lesson.content + completeBtn + helpfulHTML + navHTML;
+
+      // Update sidebar
+      document.querySelectorAll('.sidebar-nav__item').forEach(item => {
+        item.classList.toggle('active', item.dataset.lesson === lessonId);
+      });
+
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Re-init copy buttons
+      initCopyButtons();
+    }
+
+    function markComplete(lessonId) {
+      ProgressManager.completeLesson(lessonId);
+      loadLesson(lessonId);
+      updateSidebarProgress();
+    }
+
+    function updateSidebarProgress() {
+      const stats = ProgressManager.getCompletionStats();
+      document.getElementById('html-progress-percent').textContent = stats.html.percent + '%';
+      document.getElementById('html-progress-bar').style.width = stats.html.percent + '%';
+
+      // Update check marks
+      lessonKeys.forEach(key => {
+        const check = document.getElementById('check-' + key);
+        const navItem = document.querySelector(`[data-lesson="${key}"]`);
+        if (ProgressManager.isLessonCompleted(key)) {
+          if (check) check.textContent = '✓';
+          if (navItem) navItem.classList.add('completed');
+        }
+      });
+    }
+
+    // Sidebar click handlers
+    document.querySelectorAll('.sidebar-nav__item').forEach(item => {
+      item.addEventListener('click', () => {
+        loadLesson(item.dataset.lesson);
+      });
+    });
+
+    // Initial load
+    loadLesson('html-1');
+    updateSidebarProgress();
+
+    // Make loadLesson global
+    window.loadLesson = loadLesson;
+    window.markComplete = markComplete;
+  </script>
+</body>
+</html>

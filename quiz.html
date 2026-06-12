@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz — CodeCraft Academy</title>
+  <meta name="description" content="Test your HTML and CSS knowledge with interactive quizzes. Earn XP and track your progress.">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="nav__logo-icon">&lt;/&gt;</span>
+        CodeCraft
+      </a>
+      <div class="nav__links" id="nav-links">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="html-tutorials.html" class="nav__link">HTML</a>
+        <a href="css-tutorials.html" class="nav__link">CSS</a>
+        <a href="playground.html" class="nav__link">Playground</a>
+        <a href="quiz.html" class="nav__link active">Quiz</a>
+        <a href="resources.html" class="nav__link">Resources</a>
+      </div>
+      <div class="nav__actions">
+        <div class="nav__xp-badge">
+          <span class="xp-icon">⚡</span>
+          <span id="nav-xp">0 XP</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="nav__mobile-toggle" id="mobile-nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Quiz Layout -->
+  <div class="quiz-layout">
+    <div class="quiz-container">
+      <!-- Header -->
+      <div class="quiz-header">
+        <h1 class="quiz-header__title">Test Your <span class="text-gradient">Knowledge</span></h1>
+        <p class="quiz-header__desc">Choose a topic and answer 10 questions. Earn XP for correct answers!</p>
+      </div>
+
+      <!-- Topic Selector -->
+      <div class="quiz-topics" id="quiz-topic-selector">
+        <button class="btn btn--secondary btn--lg" data-quiz-topic="html" style="min-width: 160px;">
+          <span style="font-size: 1.5rem;">🏷️</span> HTML Quiz
+        </button>
+        <button class="btn btn--secondary btn--lg" data-quiz-topic="css" style="min-width: 160px;">
+          <span style="font-size: 1.5rem;">🎨</span> CSS Quiz
+        </button>
+        <button class="btn btn--primary btn--lg" data-quiz-topic="mixed" style="min-width: 160px;">
+          <span style="font-size: 1.5rem;">🔀</span> Mixed Quiz
+        </button>
+      </div>
+
+      <!-- Quiz Area (hidden until topic selected) -->
+      <div id="quiz-area" style="display: none;">
+        <!-- Progress -->
+        <div class="quiz-progress">
+          <div class="quiz-progress__info">
+            <span id="quiz-question-number">Question 1 of 10</span>
+            <span id="quiz-progress-info">0 correct so far</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar__fill" id="quiz-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Question -->
+        <div class="quiz-question" id="quiz-question-container">
+          <div id="quiz-question-number-label" class="quiz-question__number"></div>
+          <div id="quiz-question-text" class="quiz-question__text"></div>
+          <pre id="quiz-code-block" class="quiz-question__code" style="display: none;"></pre>
+          <div id="quiz-options"></div>
+          <div id="quiz-explanation" class="quiz-explanation" style="display: none;"></div>
+        </div>
+
+        <!-- Actions -->
+        <div class="quiz-actions">
+          <button class="btn btn--primary" id="quiz-submit" disabled>Check Answer</button>
+          <button class="btn btn--secondary" id="quiz-next" style="display: none;">Next Question →</button>
+        </div>
+      </div>
+
+      <!-- Results Area (hidden until quiz ends) -->
+      <div id="quiz-results-area" style="display: none;">
+        <div class="quiz-question quiz-results">
+          <span class="quiz-results__emoji" id="results-emoji">🏆</span>
+          <h2 class="quiz-results__title" id="results-title">Perfect Score!</h2>
+          <p class="quiz-results__subtitle" id="results-subtitle">You're absolutely amazing!</p>
+
+          <div class="quiz-score" style="padding: var(--sp-4) 0;">
+            <div class="quiz-score__circle">
+              <span id="results-score">10/10</span>
+            </div>
+            <div style="font-size: var(--fs-3xl); font-weight: var(--fw-bold); color: var(--clr-text); margin-top: var(--sp-2);" id="results-percent">100%</div>
+          </div>
+
+          <p class="quiz-results__xp" id="results-xp">+25 XP earned!</p>
+
+          <div class="quiz-actions" style="margin-top: var(--sp-4);">
+            <button class="btn btn--primary" id="quiz-restart">Try Another Quiz</button>
+            <a href="playground.html" class="btn btn--secondary">🧪 Go to Playground</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <span>© 2026 CodeCraft Academy. Made for learning.</span>
+        <div class="footer__social">
+          <a href="#" aria-label="GitHub">⌨️</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>
