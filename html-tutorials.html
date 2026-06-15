@@ -98,10 +98,14 @@
   <footer class="footer">
     <div class="container">
       <div class="footer__bottom">
-        <span>© 2026 CodeCraft Academy. Made for learning.</span>
+        <span>© 2026 CodeCraft Academy. Developed by Raju</span>
         <div class="footer__social">
-          <a href="#" aria-label="GitHub">⌨️</a>
-          <a href="#" aria-label="Twitter">🐦</a>
+          <a href="https://www.instagram.com/_itzz_me__rajesh_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://github.com/Raju2728" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
         </div>
       </div>
     </div>
@@ -379,19 +383,20 @@ automatically.<span class="code-tag">&lt;/p&gt;</span></code></pre>
 
       'html-4': {
         title: 'Links & Navigation',
-        time: '7 min read',
+        time: '10 min read',
         content: `
           <div class="tutorial-content__header">
             <div class="tutorial-content__meta">
               <span class="badge badge--html">HTML</span>
-              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">📖 Lesson 4 · 7 min read</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">📖 Lesson 4 · 10 min read</span>
             </div>
             <h1>Links & Navigation</h1>
           </div>
 
-          <p>Links are what make the web a <em>web</em>! The <code>&lt;a&gt;</code> (anchor) tag creates clickable links that connect pages together.</p>
+          <p>Links are what make the web a <em>web</em>! The <code>&lt;a&gt;</code> (anchor) tag creates clickable links that connect pages together. Without links, each webpage would be a lonely island — links tie the whole internet into a network.</p>
 
           <h2>Creating Links</h2>
+          <p>The <code>&lt;a&gt;</code> tag (short for <strong>anchor</strong>) wraps the clickable text or content. The <code>href</code> attribute specifies the destination.</p>
           <div class="code-block">
             <div class="code-block__header">
               <div class="code-block__dots">
@@ -417,18 +422,71 @@ automatically.<span class="code-tag">&lt;/p&gt;</span></code></pre>
             </div>
           </div>
 
-          <h2>Key Attributes</h2>
+          <h2>Email, Phone & Download Links</h2>
+          <p>Links aren't limited to webpages — they can also open email apps, dial phone numbers, or trigger file downloads!</p>
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-comment">&lt;!-- Email link — opens default mail app --&gt;</span>
+<span class="code-tag">&lt;a</span> <span class="code-attr">href</span>=<span class="code-value">"mailto:hello@example.com"</span><span class="code-tag">&gt;</span>Send us an Email<span class="code-tag">&lt;/a&gt;</span>
+
+<span class="code-comment">&lt;!-- Phone link — useful on mobile --&gt;</span>
+<span class="code-tag">&lt;a</span> <span class="code-attr">href</span>=<span class="code-value">"tel:+919876543210"</span><span class="code-tag">&gt;</span>Call Us<span class="code-tag">&lt;/a&gt;</span>
+
+<span class="code-comment">&lt;!-- Download link --&gt;</span>
+<span class="code-tag">&lt;a</span> <span class="code-attr">href</span>=<span class="code-value">"notes.pdf"</span> <span class="code-attr">download</span><span class="code-tag">&gt;</span>Download Notes (PDF)<span class="code-tag">&lt;/a&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <h2>Key Attributes of <code>&lt;a&gt;</code></h2>
           <ul>
-            <li><code>href</code> — The URL the link points to (required)</li>
-            <li><code>target="_blank"</code> — Opens in a new tab</li>
-            <li><code>title</code> — Tooltip text shown on hover</li>
+            <li><code>href</code> — The URL or path the link points to (<strong>required</strong>)</li>
+            <li><code>target="_blank"</code> — Opens the link in a new browser tab</li>
+            <li><code>title</code> — Tooltip text shown when hovering over the link</li>
+            <li><code>download</code> — Prompts a file download instead of navigating</li>
           </ul>
+
+          <h2>Links with a Title (Tooltip)</h2>
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;a</span> <span class="code-attr">href</span>=<span class="code-value">"https://developer.mozilla.org"</span>
+   <span class="code-attr">title</span>=<span class="code-value">"MDN Web Docs — Free web dev reference"</span>
+   <span class="code-attr">target</span>=<span class="code-value">"_blank"</span><span class="code-tag">&gt;</span>
+  MDN Documentation
+<span class="code-tag">&lt;/a&gt;</span></code></pre>
+            </div>
+          </div>
 
           <div class="callout callout--tip">
             <span class="callout__icon">💡</span>
             <div class="callout__content">
-              <div class="callout__title">Anchor Links</div>
-              <p class="callout__text">Using <code>href="#id"</code> scrolls to the element with that <code>id</code> on the same page. For example, <code>&lt;a href="#footer"&gt;</code> scrolls to <code>&lt;footer id="footer"&gt;</code>.</p>
+              <div class="callout__title">Anchor Links (Bookmarks)</div>
+              <p class="callout__text">Using <code>href="#id"</code> scrolls to the element with that <code>id</code> on the same page. For example, <code>&lt;a href="#footer"&gt;</code> scrolls to <code>&lt;footer id="footer"&gt;</code>. This is how "Back to Top" buttons work!</p>
+            </div>
+          </div>
+
+          <div class="callout callout--warning">
+            <span class="callout__icon">⚠️</span>
+            <div class="callout__content">
+              <div class="callout__title">Security Tip</div>
+              <p class="callout__text">When using <code>target="_blank"</code>, it's best practice to also add <code>rel="noopener noreferrer"</code>. This prevents the new page from accessing your page's <code>window</code> object, improving security.</p>
             </div>
           </div>
 
@@ -436,7 +494,15 @@ automatically.<span class="code-tag">&lt;/p&gt;</span></code></pre>
             <span class="callout__icon">🎯</span>
             <div class="callout__content">
               <div class="callout__title">Key Takeaways</div>
-              <p class="callout__text">The <code>&lt;a&gt;</code> tag creates links. Use <code>href</code> for the URL, <code>target="_blank"</code> for new tabs, and <code>#id</code> for same-page navigation.</p>
+              <p class="callout__text">The <code>&lt;a&gt;</code> tag creates links. Use <code>href</code> for the URL, <code>target="_blank"</code> for new tabs, <code>#id</code> for same-page navigation, <code>mailto:</code> for email links, <code>tel:</code> for phone links, and the <code>download</code> attribute for file downloads.</p>
+            </div>
+          </div>
+
+          <div class="callout callout--tip">
+            <span class="callout__icon">🧪</span>
+            <div class="callout__content">
+              <div class="callout__title">Try It!</div>
+              <p class="callout__text">Head over to the <a href="playground.html">Playground</a> and select the <strong>"HTML Tags Showcase"</strong> template to see links in action alongside lists, images, audio, video, and tables!</p>
             </div>
           </div>
         `
@@ -444,20 +510,24 @@ automatically.<span class="code-tag">&lt;/p&gt;</span></code></pre>
 
       'html-5': {
         title: 'Images & Media',
-        time: '7 min read',
+        time: '12 min read',
         content: `
           <div class="tutorial-content__header">
             <div class="tutorial-content__meta">
               <span class="badge badge--html">HTML</span>
-              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">📖 Lesson 5 · 7 min read</span>
+              <span style="color:var(--clr-text-muted); font-size:var(--fs-sm);">📖 Lesson 5 · 12 min read</span>
             </div>
             <h1>Images & Media</h1>
           </div>
 
-          <p>A picture is worth a thousand words — and HTML makes it easy to add images, videos, and audio to your pages!</p>
+          <p>A picture is worth a thousand words — and HTML makes it easy to add images, videos, and audio to your pages! Modern HTML5 has native tags for all types of media, so you don't need any plugins.</p>
 
           <h2>Images: <code>&lt;img&gt;</code></h2>
-          <p>The <code>&lt;img&gt;</code> tag is a <strong>self-closing</strong> tag (no closing tag needed).</p>
+          <p>The <code>&lt;img&gt;</code> tag is a <strong>self-closing</strong> tag (no closing tag needed). It requires two attributes:</p>
+          <ul>
+            <li><code>src</code> — The path or URL to the image file</li>
+            <li><code>alt</code> — A text description for accessibility and broken image fallback</li>
+          </ul>
 
           <div class="code-block">
             <div class="code-block__header">
@@ -470,10 +540,15 @@ automatically.<span class="code-tag">&lt;/p&gt;</span></code></pre>
               <button class="code-block__copy">Copy</button>
             </div>
             <div class="code-block__body">
-              <pre><code><span class="code-tag">&lt;img</span> <span class="code-attr">src</span>=<span class="code-value">"photo.jpg"</span> <span class="code-attr">alt</span>=<span class="code-value">"A sunset over mountains"</span><span class="code-tag">&gt;</span>
+              <pre><code><span class="code-comment">&lt;!-- Basic image --&gt;</span>
+<span class="code-tag">&lt;img</span> <span class="code-attr">src</span>=<span class="code-value">"photo.jpg"</span> <span class="code-attr">alt</span>=<span class="code-value">"A sunset over mountains"</span><span class="code-tag">&gt;</span>
 
 <span class="code-comment">&lt;!-- With width and height --&gt;</span>
-<span class="code-tag">&lt;img</span> <span class="code-attr">src</span>=<span class="code-value">"logo.png"</span> <span class="code-attr">alt</span>=<span class="code-value">"Company logo"</span> <span class="code-attr">width</span>=<span class="code-value">"200"</span> <span class="code-attr">height</span>=<span class="code-value">"100"</span><span class="code-tag">&gt;</span></code></pre>
+<span class="code-tag">&lt;img</span> <span class="code-attr">src</span>=<span class="code-value">"logo.png"</span> <span class="code-attr">alt</span>=<span class="code-value">"Company logo"</span> <span class="code-attr">width</span>=<span class="code-value">"200"</span> <span class="code-attr">height</span>=<span class="code-value">"100"</span><span class="code-tag">&gt;</span>
+
+<span class="code-comment">&lt;!-- Image from the internet --&gt;</span>
+<span class="code-tag">&lt;img</span> <span class="code-attr">src</span>=<span class="code-value">"https://picsum.photos/400/200"</span>
+     <span class="code-attr">alt</span>=<span class="code-value">"Random placeholder image"</span><span class="code-tag">&gt;</span></code></pre>
             </div>
           </div>
 
@@ -485,7 +560,19 @@ automatically.<span class="code-tag">&lt;/p&gt;</span></code></pre>
             </div>
           </div>
 
-          <h2>Video & Audio</h2>
+          <h2>Image Attributes Summary</h2>
+          <ul>
+            <li><code>src</code> — Path to the image file (<strong>required</strong>)</li>
+            <li><code>alt</code> — Alternative text description (<strong>required</strong>)</li>
+            <li><code>width</code> / <code>height</code> — Dimensions in pixels (prevents layout shift)</li>
+            <li><code>loading="lazy"</code> — Delays loading until the image is near the viewport (performance!)</li>
+          </ul>
+
+          <hr style="border-color: var(--clr-border); margin: var(--sp-8) 0;">
+
+          <h2>Video: <code>&lt;video&gt;</code></h2>
+          <p>The <code>&lt;video&gt;</code> tag embeds a video player directly in your page. Use the <code>controls</code> attribute to show play/pause, volume, and fullscreen buttons.</p>
+
           <div class="code-block">
             <div class="code-block__header">
               <div class="code-block__dots">
@@ -497,25 +584,117 @@ automatically.<span class="code-tag">&lt;/p&gt;</span></code></pre>
               <button class="code-block__copy">Copy</button>
             </div>
             <div class="code-block__body">
-              <pre><code><span class="code-comment">&lt;!-- Video player --&gt;</span>
+              <pre><code><span class="code-comment">&lt;!-- Simple video with controls --&gt;</span>
 <span class="code-tag">&lt;video</span> <span class="code-attr">src</span>=<span class="code-value">"clip.mp4"</span> <span class="code-attr">controls</span> <span class="code-attr">width</span>=<span class="code-value">"640"</span><span class="code-tag">&gt;</span>
   Your browser doesn't support video.
 <span class="code-tag">&lt;/video&gt;</span>
 
-<span class="code-comment">&lt;!-- Audio player --&gt;</span>
+<span class="code-comment">&lt;!-- Video with poster image + extra attributes --&gt;</span>
+<span class="code-tag">&lt;video</span> <span class="code-attr">controls</span> <span class="code-attr">width</span>=<span class="code-value">"640"</span>
+       <span class="code-attr">poster</span>=<span class="code-value">"thumbnail.jpg"</span>
+       <span class="code-attr">autoplay</span> <span class="code-attr">muted</span> <span class="code-attr">loop</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;source</span> <span class="code-attr">src</span>=<span class="code-value">"clip.mp4"</span> <span class="code-attr">type</span>=<span class="code-value">"video/mp4"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;source</span> <span class="code-attr">src</span>=<span class="code-value">"clip.webm"</span> <span class="code-attr">type</span>=<span class="code-value">"video/webm"</span><span class="code-tag">&gt;</span>
+  Your browser doesn't support video.
+<span class="code-tag">&lt;/video&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <h3>Video Attributes</h3>
+          <ul>
+            <li><code>controls</code> — Shows playback controls (play, pause, volume, etc.)</li>
+            <li><code>autoplay</code> — Starts playing automatically (must also use <code>muted</code> for it to work in most browsers)</li>
+            <li><code>muted</code> — Starts with audio muted</li>
+            <li><code>loop</code> — Repeats the video when it ends</li>
+            <li><code>poster</code> — An image to show before the video starts playing</li>
+            <li><code>width</code> / <code>height</code> — Sets the video player dimensions</li>
+          </ul>
+
+          <div class="callout callout--tip">
+            <span class="callout__icon">💡</span>
+            <div class="callout__content">
+              <div class="callout__title">Multiple Sources</div>
+              <p class="callout__text">Use <code>&lt;source&gt;</code> tags inside <code>&lt;video&gt;</code> to provide multiple formats (MP4, WebM). The browser picks the first format it supports. Always include MP4 as a fallback — it works in all modern browsers.</p>
+            </div>
+          </div>
+
+          <hr style="border-color: var(--clr-border); margin: var(--sp-8) 0;">
+
+          <h2>Audio: <code>&lt;audio&gt;</code></h2>
+          <p>The <code>&lt;audio&gt;</code> tag works just like <code>&lt;video&gt;</code>, but for sound files. Without the <code>controls</code> attribute, the audio player won't be visible on the page.</p>
+
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-comment">&lt;!-- Simple audio player --&gt;</span>
 <span class="code-tag">&lt;audio</span> <span class="code-attr">src</span>=<span class="code-value">"song.mp3"</span> <span class="code-attr">controls</span><span class="code-tag">&gt;</span>
+  Your browser doesn't support audio.
+<span class="code-tag">&lt;/audio&gt;</span>
+
+<span class="code-comment">&lt;!-- Audio with multiple formats --&gt;</span>
+<span class="code-tag">&lt;audio</span> <span class="code-attr">controls</span> <span class="code-attr">loop</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;source</span> <span class="code-attr">src</span>=<span class="code-value">"song.mp3"</span> <span class="code-attr">type</span>=<span class="code-value">"audio/mpeg"</span><span class="code-tag">&gt;</span>
+  <span class="code-tag">&lt;source</span> <span class="code-attr">src</span>=<span class="code-value">"song.ogg"</span> <span class="code-attr">type</span>=<span class="code-value">"audio/ogg"</span><span class="code-tag">&gt;</span>
   Your browser doesn't support audio.
 <span class="code-tag">&lt;/audio&gt;</span></code></pre>
             </div>
           </div>
 
-          <p>The <code>controls</code> attribute adds play/pause buttons. Without it, the media won't have visible controls.</p>
+          <h3>Audio Attributes</h3>
+          <ul>
+            <li><code>controls</code> — Shows the audio player controls (<strong>always include this!</strong>)</li>
+            <li><code>autoplay</code> — Auto-starts playback (use sparingly — it can be annoying!)</li>
+            <li><code>loop</code> — Repeats when finished</li>
+            <li><code>muted</code> — Starts muted</li>
+          </ul>
+
+          <hr style="border-color: var(--clr-border); margin: var(--sp-8) 0;">
+
+          <h2>Embedding YouTube Videos</h2>
+          <p>YouTube and other platforms provide an <code>&lt;iframe&gt;</code> embed code. You can copy this directly from the "Share > Embed" option on YouTube.</p>
+
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;iframe</span>
+  <span class="code-attr">width</span>=<span class="code-value">"560"</span>
+  <span class="code-attr">height</span>=<span class="code-value">"315"</span>
+  <span class="code-attr">src</span>=<span class="code-value">"https://www.youtube.com/embed/VIDEO_ID"</span>
+  <span class="code-attr">title</span>=<span class="code-value">"YouTube video"</span>
+  <span class="code-attr">allowfullscreen</span><span class="code-tag">&gt;</span>
+<span class="code-tag">&lt;/iframe&gt;</span></code></pre>
+            </div>
+          </div>
 
           <div class="callout callout--success">
             <span class="callout__icon">🎯</span>
             <div class="callout__content">
               <div class="callout__title">Key Takeaways</div>
-              <p class="callout__text">Use <code>&lt;img&gt;</code> for images with <code>src</code> and <code>alt</code>. Use <code>&lt;video&gt;</code> and <code>&lt;audio&gt;</code> with <code>controls</code> for media. Always provide alternative text for accessibility.</p>
+              <p class="callout__text">Use <code>&lt;img&gt;</code> for images with <code>src</code> and <code>alt</code>. Use <code>&lt;video&gt;</code> for video playback with attributes like <code>controls</code>, <code>autoplay</code>, <code>muted</code>, <code>loop</code>, and <code>poster</code>. Use <code>&lt;audio&gt;</code> for sound files. Use <code>&lt;source&gt;</code> for multiple format support. Always provide fallback text and alternative descriptions for accessibility.</p>
+            </div>
+          </div>
+
+          <div class="callout callout--tip">
+            <span class="callout__icon">🧪</span>
+            <div class="callout__content">
+              <div class="callout__title">Try It!</div>
+              <p class="callout__text">Go to the <a href="playground.html">Playground</a> and select the <strong>"HTML Tags Showcase"</strong> template to see image, audio, and video tags in a working example!</p>
             </div>
           </div>
         `
@@ -604,11 +783,49 @@ automatically.<span class="code-tag">&lt;/p&gt;</span></code></pre>
             </div>
           </div>
 
+          <h2>Nested Lists Example</h2>
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;ul&gt;</span>
+  <span class="code-tag">&lt;li&gt;</span>Frontend
+    <span class="code-tag">&lt;ul&gt;</span>
+      <span class="code-tag">&lt;li&gt;</span>HTML<span class="code-tag">&lt;/li&gt;</span>
+      <span class="code-tag">&lt;li&gt;</span>CSS<span class="code-tag">&lt;/li&gt;</span>
+      <span class="code-tag">&lt;li&gt;</span>JavaScript<span class="code-tag">&lt;/li&gt;</span>
+    <span class="code-tag">&lt;/ul&gt;</span>
+  <span class="code-tag">&lt;/li&gt;</span>
+  <span class="code-tag">&lt;li&gt;</span>Backend
+    <span class="code-tag">&lt;ul&gt;</span>
+      <span class="code-tag">&lt;li&gt;</span>Python<span class="code-tag">&lt;/li&gt;</span>
+      <span class="code-tag">&lt;li&gt;</span>Node.js<span class="code-tag">&lt;/li&gt;</span>
+    <span class="code-tag">&lt;/ul&gt;</span>
+  <span class="code-tag">&lt;/li&gt;</span>
+<span class="code-tag">&lt;/ul&gt;</span></code></pre>
+            </div>
+          </div>
+
           <div class="callout callout--success">
             <span class="callout__icon">🎯</span>
             <div class="callout__content">
               <div class="callout__title">Key Takeaways</div>
-              <p class="callout__text"><code>&lt;ul&gt;</code> for bullets, <code>&lt;ol&gt;</code> for numbered lists. Each item uses <code>&lt;li&gt;</code>. <code>&lt;dl&gt;</code> with <code>&lt;dt&gt;</code>/<code>&lt;dd&gt;</code> for term-definition pairs.</p>
+              <p class="callout__text"><code>&lt;ul&gt;</code> for bullets, <code>&lt;ol&gt;</code> for numbered lists. Each item uses <code>&lt;li&gt;</code>. <code>&lt;dl&gt;</code> with <code>&lt;dt&gt;</code>/<code>&lt;dd&gt;</code> for term-definition pairs. Lists can be nested for sub-menus!</p>
+            </div>
+          </div>
+
+          <div class="callout callout--tip">
+            <span class="callout__icon">🧪</span>
+            <div class="callout__content">
+              <div class="callout__title">Try It!</div>
+              <p class="callout__text">Open the <a href="playground.html">Playground</a> and pick the <strong>"HTML Tags Showcase"</strong> template to see lists in action along with links, images, media, and tables!</p>
             </div>
           </div>
         `
@@ -682,11 +899,58 @@ automatically.<span class="code-tag">&lt;/p&gt;</span></code></pre>
             </div>
           </div>
 
+          <h2>Merging Cells: colspan & rowspan</h2>
+          <p>You can make a cell span multiple columns or rows:</p>
+          <div class="code-block">
+            <div class="code-block__header">
+              <div class="code-block__dots">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+              </div>
+              <span class="code-block__lang">HTML</span>
+              <button class="code-block__copy">Copy</button>
+            </div>
+            <div class="code-block__body">
+              <pre><code><span class="code-tag">&lt;table&gt;</span>
+  <span class="code-tag">&lt;caption&gt;</span>Class Schedule<span class="code-tag">&lt;/caption&gt;</span>
+  <span class="code-tag">&lt;tr&gt;</span>
+    <span class="code-tag">&lt;th&gt;</span>Time<span class="code-tag">&lt;/th&gt;</span>
+    <span class="code-tag">&lt;th&gt;</span>Monday<span class="code-tag">&lt;/th&gt;</span>
+    <span class="code-tag">&lt;th&gt;</span>Tuesday<span class="code-tag">&lt;/th&gt;</span>
+  <span class="code-tag">&lt;/tr&gt;</span>
+  <span class="code-tag">&lt;tr&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>9:00<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td</span> <span class="code-attr">colspan</span>=<span class="code-value">"2"</span><span class="code-tag">&gt;</span>Assembly (Both days)<span class="code-tag">&lt;/td&gt;</span>
+  <span class="code-tag">&lt;/tr&gt;</span>
+  <span class="code-tag">&lt;tr&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>10:00<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>Math<span class="code-tag">&lt;/td&gt;</span>
+    <span class="code-tag">&lt;td&gt;</span>Science<span class="code-tag">&lt;/td&gt;</span>
+  <span class="code-tag">&lt;/tr&gt;</span>
+<span class="code-tag">&lt;/table&gt;</span></code></pre>
+            </div>
+          </div>
+
+          <ul>
+            <li><code>colspan="2"</code> — Makes a cell span 2 columns</li>
+            <li><code>rowspan="2"</code> — Makes a cell span 2 rows</li>
+            <li><code>&lt;caption&gt;</code> — Adds a title/description above the table</li>
+          </ul>
+
           <div class="callout callout--success">
             <span class="callout__icon">🎯</span>
             <div class="callout__content">
               <div class="callout__title">Key Takeaways</div>
-              <p class="callout__text">Tables use <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code> (rows), <code>&lt;th&gt;</code> (headers), and <code>&lt;td&gt;</code> (data). Use <code>&lt;thead&gt;</code> and <code>&lt;tbody&gt;</code> for semantic grouping. Only use tables for tabular data!</p>
+              <p class="callout__text">Tables use <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code> (rows), <code>&lt;th&gt;</code> (headers), and <code>&lt;td&gt;</code> (data). Use <code>&lt;thead&gt;</code> and <code>&lt;tbody&gt;</code> for semantic grouping. Use <code>colspan</code> and <code>rowspan</code> to merge cells. Only use tables for tabular data!</p>
+            </div>
+          </div>
+
+          <div class="callout callout--tip">
+            <span class="callout__icon">🧪</span>
+            <div class="callout__content">
+              <div class="callout__title">Try It!</div>
+              <p class="callout__text">Open the <a href="playground.html">Playground</a> and select the <strong>"HTML Tags Showcase"</strong> template to experiment with tables alongside lists, links, images, audio, and video!</p>
             </div>
           </div>
         `

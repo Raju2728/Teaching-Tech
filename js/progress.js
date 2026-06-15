@@ -42,15 +42,18 @@ const ProgressManager = (() => {
 
   function addXP(amount, reason) {
     const progress = getProgress();
-    progress.xp = (progress.xp || 0) + amount;
+    progress.xp = Math.max(0, (progress.xp || 0) + amount);
     saveProgress(progress);
 
     // Check for new achievements
-    checkAchievements(progress);
+    if (amount > 0) {
+      checkAchievements(progress);
+    }
 
     // Show toast
     if (typeof showToast === 'function') {
-      showToast('⚡', `+${amount} XP`, reason);
+      const prefix = amount > 0 ? '+' : '';
+      showToast('⚡', `${prefix}${amount} XP`, reason);
     }
 
     return progress.xp;
@@ -63,7 +66,7 @@ const ProgressManager = (() => {
     if (!progress.completedLessons.includes(lessonId)) {
       progress.completedLessons.push(lessonId);
       saveProgress(progress);
-      addXP(10, `Completed lesson: ${lessonId}`);
+      addXP(20, `Completed lesson: ${lessonId}`);
       updateStreak();
     }
   }

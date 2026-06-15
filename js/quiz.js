@@ -161,6 +161,11 @@ const QuizEngine = (() => {
         showTopicSelector();
       });
     }
+
+    const hintBtn = document.getElementById('quiz-hint');
+    if (hintBtn) {
+      hintBtn.addEventListener('click', useHint);
+    }
   }
 
   function startQuiz(topic) {
@@ -243,6 +248,18 @@ const QuizEngine = (() => {
     document.getElementById('quiz-submit').style.display = 'inline-flex';
     document.getElementById('quiz-submit').disabled = true;
     document.getElementById('quiz-next').style.display = 'none';
+
+    const hintBtn = document.getElementById('quiz-hint');
+    if (hintBtn) {
+      const progress = typeof ProgressManager !== 'undefined' ? ProgressManager.getProgress() : {};
+      const currentXP = progress.xp || 0;
+      if (currentXP >= 10) {
+        hintBtn.style.display = 'inline-flex';
+        hintBtn.disabled = false;
+      } else {
+        hintBtn.style.display = 'none';
+      }
+    }
   }
 
   function selectOption(index, element) {
@@ -257,6 +274,35 @@ const QuizEngine = (() => {
     document.getElementById('quiz-submit').disabled = false;
   }
 
+  function useHint() {
+    if (state.answered) return;
+
+    const progress = typeof ProgressManager !== 'undefined' ? ProgressManager.getProgress() : {};
+    const currentXP = progress.xp || 0;
+
+    if (currentXP < 10) return;
+
+    // Deduct XP
+    if (typeof ProgressManager !== 'undefined') {
+      ProgressManager.addXP(-10, 'Used quiz hint');
+    }
+
+    // Find correct option and select it
+    const q = state.questions[state.currentIndex];
+    const options = document.querySelectorAll('.quiz-option');
+    
+    // Select the correct one
+    if (options[q.answer]) {
+      selectOption(q.answer, options[q.answer]);
+    }
+
+    // Disable hint button
+    const hintBtn = document.getElementById('quiz-hint');
+    if (hintBtn) {
+      hintBtn.disabled = true;
+    }
+  }
+
   function submitAnswer() {
     if (state.answered || state.selectedOption === null) return;
 
@@ -264,7 +310,12 @@ const QuizEngine = (() => {
     const q = state.questions[state.currentIndex];
     const isCorrect = state.selectedOption === q.answer;
 
-    if (isCorrect) state.score++;
+    if (isCorrect) {
+      state.score++;
+      if (typeof ProgressManager !== 'undefined') {
+        ProgressManager.addXP(5, 'Correct answer!');
+      }
+    }
 
     // Show correct/wrong
     const options = document.querySelectorAll('.quiz-option');
